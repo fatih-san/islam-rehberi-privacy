@@ -1,0 +1,63 @@
+// Meâric Suresi — 44 Ayet — Mekkî
+// Diyanet İşleri Başkanlığı Meali
+
+import { QuranSurah, registerSurah } from '../quranMeta';
+
+export const surah070: QuranSurah = {
+  number: 70,
+  nameArabic: 'سُورَةُ المَعَارِجِ',
+  nameTurkish: 'Meâric',
+  nameEnglish: 'Al-Ma\'aarij',
+  revelationType: 'Mekki',
+  verseCount: 44,
+  juz: [],
+  description: '',
+  verses: [
+    { number: 1, arabic: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ سَأَلَ سَآئِلٌۢ بِعَذَابٍۢ وَاقِعٍۢ', turkish: 'Birisi, yüksek derecelere sahip olan Allah katından, inkarcılara gelecek ve savunulması imkansız olacak azabı soruyor.' },
+    { number: 2, arabic: 'لِّلْكَٰفِرِينَ لَيْسَ لَهُۥ دَافِعٌۭ', turkish: 'Birisi, yüksek derecelere sahip olan Allah katından, inkarcılara gelecek ve savunulması imkansız olacak azabı soruyor.' },
+    { number: 3, arabic: 'مِّنَ ٱللَّهِ ذِى ٱلْمَعَارِجِ', turkish: 'Birisi, yüksek derecelere sahip olan Allah katından, inkarcılara gelecek ve savunulması imkansız olacak azabı soruyor.' },
+    { number: 4, arabic: 'تَعْرُجُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ إِلَيْهِ فِى يَوْمٍۢ كَانَ مِقْدَارُهُۥ خَمْسِينَ أَلْفَ سَنَةٍۢ', turkish: 'Melekler ve Cebrail o derecelere, miktarı elli bin yıl olan bir günde yükselirler.' },
+    { number: 5, arabic: 'فَٱصْبِرْ صَبْرًۭا جَمِيلًا', turkish: 'Güzel güzel sabret;' },
+    { number: 6, arabic: 'إِنَّهُمْ يَرَوْنَهُۥ بَعِيدًۭا', turkish: 'Doğrusu inkarcılar azabı uzak görüyorlar.' },
+    { number: 7, arabic: 'وَنَرَىٰهُ قَرِيبًۭا', turkish: 'Ama biz onu yakın görmekteyiz.' },
+    { number: 8, arabic: 'يَوْمَ تَكُونُ ٱلسَّمَآءُ كَٱلْمُهْلِ', turkish: 'Gök, o gün, erimiş maden gibi olur.' },
+    { number: 9, arabic: 'وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ', turkish: 'Dağlar da atılmış pamuğa döner.' },
+    { number: 10, arabic: 'وَلَا يَسْـَٔلُ حَمِيمٌ حَمِيمًۭا', turkish: 'Hiç bir dost diğer bir dostunu sormaz.' },
+    { number: 11, arabic: 'يُبَصَّرُونَهُمْ ۚ يَوَدُّ ٱلْمُجْرِمُ لَوْ يَفْتَدِى مِنْ عَذَابِ يَوْمِئِذٍۭ بِبَنِيهِ', turkish: 'Onlar birbirlerine yalnız gösterilirler. Suçlu kimse o günün azabından kurtulmak için oğullarını, ailesini, kardeşini, kendisini barındırmış olan sülalesini ve yeryüzünde bulunan herkesi feda etmek ve böylece kendisini kurtarmak ister.' },
+    { number: 12, arabic: 'وَصَٰحِبَتِهِۦ وَأَخِيهِ', turkish: 'Onlar birbirlerine yalnız gösterilirler. Suçlu kimse o günün azabından kurtulmak için oğullarını, ailesini, kardeşini, kendisini barındırmış olan sülalesini ve yeryüzünde bulunan herkesi feda etmek ve böylece kendisini kurtarmak ister.' },
+    { number: 13, arabic: 'وَفَصِيلَتِهِ ٱلَّتِى تُـْٔوِيهِ', turkish: 'Onlar birbirlerine yalnız gösterilirler. Suçlu kimse o günün azabından kurtulmak için oğullarını, ailesini, kardeşini, kendisini barındırmış olan sülalesini ve yeryüzünde bulunan herkesi feda etmek ve böylece kendisini kurtarmak ister.' },
+    { number: 14, arabic: 'وَمَن فِى ٱلْأَرْضِ جَمِيعًۭا ثُمَّ يُنجِيهِ', turkish: 'Onlar birbirlerine yalnız gösterilirler. Suçlu kimse o günün azabından kurtulmak için oğullarını, ailesini, kardeşini, kendisini barındırmış olan sülalesini ve yeryüzünde bulunan herkesi feda etmek ve böylece kendisini kurtarmak ister.' },
+    { number: 15, arabic: 'كَلَّآ ۖ إِنَّهَا لَظَىٰ', turkish: 'Hayır, olmaz... Orada sırtını çevirip yüzgeri edeni, malını toplayıp kimseye hakkını vermeden saklayanı çağıran, deriyi soyup kavuran, alevli ateş vardır.' },
+    { number: 16, arabic: 'نَزَّاعَةًۭ لِّلشَّوَىٰ', turkish: 'Hayır, olmaz... Orada sırtını çevirip yüzgeri edeni, malını toplayıp kimseye hakkını vermeden saklayanı çağıran, deriyi soyup kavuran, alevli ateş vardır.' },
+    { number: 17, arabic: 'تَدْعُوا۟ مَنْ أَدْبَرَ وَتَوَلَّىٰ', turkish: 'Hayır, olmaz... Orada sırtını çevirip yüzgeri edeni, malını toplayıp kimseye hakkını vermeden saklayanı çağıran, deriyi soyup kavuran, alevli ateş vardır.' },
+    { number: 18, arabic: 'وَجَمَعَ فَأَوْعَىٰٓ', turkish: 'Hayır, olmaz... Orada sırtını çevirip yüzgeri edeni, malını toplayıp kimseye hakkını vermeden saklayanı çağıran, deriyi soyup kavuran, alevli ateş vardır.' },
+    { number: 19, arabic: '۞ إِنَّ ٱلْإِنسَٰنَ خُلِقَ هَلُوعًا', turkish: 'İnsan gerçekten pek huysuz yaratılmıştır:' },
+    { number: 20, arabic: 'إِذَا مَسَّهُ ٱلشَّرُّ جَزُوعًۭا', turkish: 'Başına bir fenalık gelince feryat eder,' },
+    { number: 21, arabic: 'وَإِذَا مَسَّهُ ٱلْخَيْرُ مَنُوعًا', turkish: 'Bir iyiliğe uğrarsa onu herkesten meneder;' },
+    { number: 22, arabic: 'إِلَّا ٱلْمُصَلِّينَ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 23, arabic: 'ٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَآئِمُونَ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 24, arabic: 'وَٱلَّذِينَ فِىٓ أَمْوَٰلِهِمْ حَقٌّۭ مَّعْلُومٌۭ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 25, arabic: 'لِّلسَّآئِلِ وَٱلْمَحْرُومِ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 26, arabic: 'وَٱلَّذِينَ يُصَدِّقُونَ بِيَوْمِ ٱلدِّينِ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 27, arabic: 'وَٱلَّذِينَ هُم مِّنْ عَذَابِ رَبِّهِم مُّشْفِقُونَ', turkish: 'Ancak namaz kılıp namazlarında yoksul ve yoksuna belirli bir hak tanıyanlar, ceza gününü doğrulayanlar, Rablerinin azabından korkanlar böyle değildir.' },
+    { number: 28, arabic: 'إِنَّ عَذَابَ رَبِّهِمْ غَيْرُ مَأْمُونٍۢ', turkish: 'Doğrusu Rablerinin azabından kimse güvende değildir.' },
+    { number: 29, arabic: 'وَٱلَّذِينَ هُمْ لِفُرُوجِهِمْ حَٰفِظُونَ', turkish: 'Eşleri ve cariyeleri dışında, mahrem yerlerini herkesten koruyanlar, doğrusu bunlar yerilmezler.' },
+    { number: 30, arabic: 'إِلَّا عَلَىٰٓ أَزْوَٰجِهِمْ أَوْ مَا مَلَكَتْ أَيْمَٰنُهُمْ فَإِنَّهُمْ غَيْرُ مَلُومِينَ', turkish: 'Eşleri ve cariyeleri dışında, mahrem yerlerini herkesten koruyanlar, doğrusu bunlar yerilmezler.' },
+    { number: 31, arabic: 'فَمَنِ ٱبْتَغَىٰ وَرَآءَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْعَادُونَ', turkish: 'Bu sınırları aşmak isteyenler, işte onlar, aşırı gidenlerdir.' },
+    { number: 32, arabic: 'وَٱلَّذِينَ هُمْ لِأَمَٰنَٰتِهِمْ وَعَهْدِهِمْ رَٰعُونَ', turkish: 'Emanetlerini ve sözlerini yerine getirenler,' },
+    { number: 33, arabic: 'وَٱلَّذِينَ هُم بِشَهَٰدَٰتِهِمْ قَآئِمُونَ', turkish: 'Şahidliklerini gereği gibi yapanlar,' },
+    { number: 34, arabic: 'وَٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ يُحَافِظُونَ', turkish: 'Namazlarına riayet edenler,' },
+    { number: 35, arabic: 'أُو۟لَٰٓئِكَ فِى جَنَّٰتٍۢ مُّكْرَمُونَ', turkish: 'İşte onlar, cennetlerde ikram olunacak kimselerdir.' },
+    { number: 36, arabic: 'فَمَالِ ٱلَّذِينَ كَفَرُوا۟ قِبَلَكَ مُهْطِعِينَ', turkish: 'İnkar edenlere ne oluyor, sana doğru sağdan soldan topluluklar halinde koşuşuyorlar?' },
+    { number: 37, arabic: 'عَنِ ٱلْيَمِينِ وَعَنِ ٱلشِّمَالِ عِزِينَ', turkish: 'İnkar edenlere ne oluyor, sana doğru sağdan soldan topluluklar halinde koşuşuyorlar?' },
+    { number: 38, arabic: 'أَيَطْمَعُ كُلُّ ٱمْرِئٍۢ مِّنْهُمْ أَن يُدْخَلَ جَنَّةَ نَعِيمٍۢ', turkish: 'Onlardan herbiri nimet bahçesine konulacağını mı umuyor?' },
+    { number: 39, arabic: 'كَلَّآ ۖ إِنَّا خَلَقْنَٰهُم مِّمَّا يَعْلَمُونَ', turkish: 'Hayır; doğrusu onları kendilerinin de bildikleri şeyden yaratmışızdır.' },
+    { number: 40, arabic: 'فَلَآ أُقْسِمُ بِرَبِّ ٱلْمَشَٰرِقِ وَٱلْمَغَٰرِبِ إِنَّا لَقَٰدِرُونَ', turkish: 'Doğuların ve batıların Rabbine yemin ederim ki, onların yerine daha iyilerini getirmeğe Bizim gücümüz yeter ve kimse de önümüze geçemez.' },
+    { number: 41, arabic: 'عَلَىٰٓ أَن نُّبَدِّلَ خَيْرًۭا مِّنْهُمْ وَمَا نَحْنُ بِمَسْبُوقِينَ', turkish: 'Doğuların ve batıların Rabbine yemin ederim ki, onların yerine daha iyilerini getirmeğe Bizim gücümüz yeter ve kimse de önümüze geçemez.' },
+    { number: 42, arabic: 'فَذَرْهُمْ يَخُوضُوا۟ وَيَلْعَبُوا۟ حَتَّىٰ يُلَٰقُوا۟ يَوْمَهُمُ ٱلَّذِى يُوعَدُونَ', turkish: 'Onları bırak; kendilerine söz verilen güne kavuşmalarına kadar dalıp oynasınlar.' },
+    { number: 43, arabic: 'يَوْمَ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ سِرَاعًۭا كَأَنَّهُمْ إِلَىٰ نُصُبٍۢ يُوفِضُونَ', turkish: 'Kabirlerden çabuk çabuk çıkacakları gün, gözleri dönmüş, yüzlerini zillet bürümüş olarak sanki dikili taşlara doğru koşarlar. İşte bu, onlara söz verilmiş olan gündür.' },
+    { number: 44, arabic: 'خَٰشِعَةً أَبْصَٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌۭ ۚ ذَٰلِكَ ٱلْيَوْمُ ٱلَّذِى كَانُوا۟ يُوعَدُونَ', turkish: 'Kabirlerden çabuk çabuk çıkacakları gün, gözleri dönmüş, yüzlerini zillet bürümüş olarak sanki dikili taşlara doğru koşarlar. İşte bu, onlara söz verilmiş olan gündür.' },
+  ]
+};
+
+registerSurah(surah070);

@@ -1,0 +1,103 @@
+{
+  "expo": {
+    "name": "İslam Rehberi AI",
+    "slug": "islam-rehberi-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "islamrehberi",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "description": "Kuran, Hadis ve İslam fıkhı konularında yapay zeka destekli rehber. 6236 ayet, 36.000+ hadis, 100+ fıkıh konusu, 120+ dua ile İslami bilgiye anında ulaşın.",
+    "githubUrl": "",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.islamrehberi.ai",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Sesli sohbet için mikrofon erişimi gereklidir.",
+        "CFBundleLocalizations": [
+          "tr"
+        ],
+        "CFBundleDevelopmentRegion": "tr"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A472A",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.islamrehberi.ai",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_PHONE_STATE"
+      ],
+      "config": {
+        "googleMaps": {}
+      }
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro",
+      "name": "İslam Rehberi AI",
+      "shortName": "İslam AI",
+      "lang": "tr",
+      "scope": "/",
+      "themeColor": "#0A7B4C",
+      "backgroundColor": "#ffffff",
+      "display": "standalone",
+      "orientation": "portrait-primary",
+      "startUrl": "/",
+      "preferRelatedApplications": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0A472A",
+          "dark": {
+            "backgroundColor": "#0A2A1A"
+          }
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "privacyPolicyUrl": "https://islamrehberiai.github.io/privacy-policy",
+      "eas": {
+        "projectId": "811cae9f-ed37-40f9-806e-77f2cb35b251"
+      }
+    }
+  }
+}

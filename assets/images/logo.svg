@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Ana yeşil gradient -->
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B8A4E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0D7A3F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#065F2E;stop-opacity:1" />
+    </linearGradient>
+    <!-- Açık yeşil gradient - kitap için -->
+    <linearGradient id="lightGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2ECC71;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1B8A4E;stop-opacity:1" />
+    </linearGradient>
+    <!-- Parlama efekti -->
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+    </radialGradient>
+    <!-- Hilal iç gölge -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#065F2E" flood-opacity="0.3"/>
+    </filter>
+    <!-- Yıldız parıltısı -->
+    <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Arka plan - yuvarlak yeşil -->
+  <circle cx="256" cy="256" r="250" fill="url(#greenGrad)" filter="url(#shadow)"/>
+  
+  <!-- İç daire sınırı -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Hilal (Crescent Moon) - Beyaz -->
+  <g transform="translate(256, 180)">
+    <!-- Ana hilal ay -->
+    <circle cx="0" cy="0" r="85" fill="#FFFFFF"/>
+    <circle cx="28" cy="-10" r="72" fill="url(#greenGrad)"/>
+    
+    <!-- Yıldız (5 köşeli) - hilalin yanında -->
+    <g transform="translate(60, -30)" filter="url(#starGlow)">
+      <polygon points="0,-18 4,-6 17,-6 7,2 11,15 0,7 -11,15 -7,2 -17,-6 -4,-6" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <!-- Açık Kuran Kitap - Alt kısım -->
+  <g transform="translate(256, 340)">
+    <!-- Sol sayfa -->
+    <path d="M-8,0 Q-70,-15 -90,-35 L-90,30 Q-70,15 -8,25 Z" fill="#FFFFFF" opacity="0.95"/>
+    <!-- Sağ sayfa -->
+    <path d="M8,0 Q70,-15 90,-35 L90,30 Q70,15 8,25 Z" fill="#FFFFFF" opacity="0.9"/>
+    <!-- Kitap sırtı -->
+    <path d="M-8,0 L0,-8 L8,0 L0,28 Z" fill="#E8F5E9"/>
+    
+    <!-- Sol sayfa çizgileri (ayet satırları) -->
+    <line x1="-75" y1="-15" x2="-20" y2="-5" stroke="#1B8A4E" stroke-width="1.2" opacity="0.4"/>
+    <line x1="-78" y1="-5" x2="-18" y2="5" stroke="#1B8A4E" stroke-width="1.2" opacity="0.35"/>
+    <line x1="-80" y1="5" x2="-16" y2="14" stroke="#1B8A4E" stroke-width="1.2" opacity="0.3"/>
+    <line x1="-82" y1="15" x2="-14" y2="22" stroke="#1B8A4E" stroke-width="1.2" opacity="0.25"/>
+    
+    <!-- Sağ sayfa çizgileri -->
+    <line x1="75" y1="-15" x2="20" y2="-5" stroke="#1B8A4E" stroke-width="1.2" opacity="0.4"/>
+    <line x1="78" y1="-5" x2="18" y2="5" stroke="#1B8A4E" stroke-width="1.2" opacity="0.35"/>
+    <line x1="80" y1="5" x2="16" y2="14" stroke="#1B8A4E" stroke-width="1.2" opacity="0.3"/>
+    <line x1="82" y1="15" x2="14" y2="22" stroke="#1B8A4E" stroke-width="1.2" opacity="0.25"/>
+  </g>
+
+  <!-- AI Işık hüzmeleri - kitaptan yükselen -->
+  <g opacity="0.15">
+    <line x1="256" y1="310" x2="200" y2="220" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="256" y1="310" x2="256" y2="200" stroke="#FFFFFF" stroke-width="2.5"/>
+    <line x1="256" y1="310" x2="312" y2="220" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+  <!-- Küçük dekoratif noktalar (yıldızlar/parıltı) -->
+  <circle cx="170" cy="260" r="2" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="342" cy="260" r="2" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="200" cy="300" r="1.5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="312" cy="300" r="1.5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="220" cy="240" r="1.5" fill="#FFFFFF" opacity="0.3"/>
+  <circle cx="292" cy="240" r="1.5" fill="#FFFFFF" opacity="0.3"/>
+
+  <!-- Alt yazı: İslam Rehberi AI -->
+  <text x="256" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" letter-spacing="2">
+    İSLAM REHBERİ
+  </text>
+  <text x="256" y="460" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="300" fill="#FFFFFF" opacity="0.8" letter-spacing="4">
+    AI
+  </text>
+</svg>

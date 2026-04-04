@@ -1,0 +1,61 @@
+// Abese Suresi — 42 Ayet — Mekkî
+// Diyanet İşleri Başkanlığı Meali
+
+import { QuranSurah, registerSurah } from '../quranMeta';
+
+export const surah080: QuranSurah = {
+  number: 80,
+  nameArabic: 'سُورَةُ عَبَسَ',
+  nameTurkish: 'Abese',
+  nameEnglish: 'Abasa',
+  revelationType: 'Mekki',
+  verseCount: 42,
+  juz: [],
+  description: '',
+  verses: [
+    { number: 1, arabic: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ عَبَسَ وَتَوَلَّىٰٓ', turkish: 'Yanına kör bir kimse geldi diye (Peygamber) yüzünü asıp çevirdi.' },
+    { number: 2, arabic: 'أَن جَآءَهُ ٱلْأَعْمَىٰ', turkish: 'Yanına kör bir kimse geldi diye (Peygamber) yüzünü asıp çevirdi.' },
+    { number: 3, arabic: 'وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ', turkish: 'Ne bilirsin, belki de o arınacak;' },
+    { number: 4, arabic: 'أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ', turkish: 'Yahut öğüt alacaktı da bu öğüt kendisine fayda verecekti.' },
+    { number: 5, arabic: 'أَمَّا مَنِ ٱسْتَغْنَىٰ', turkish: 'Ama sen, kendisini öğütten müstağni gören kimseyi karşına alıp ilgileniyorsun.' },
+    { number: 6, arabic: 'فَأَنتَ لَهُۥ تَصَدَّىٰ', turkish: 'Ama sen, kendisini öğütten müstağni gören kimseyi karşına alıp ilgileniyorsun.' },
+    { number: 7, arabic: 'وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ', turkish: 'Arınmak istememesinden sana ne?' },
+    { number: 8, arabic: 'وَأَمَّا مَن جَآءَكَ يَسْعَىٰ', turkish: 'Sen, Allah\'tan korkup sana koşarak gelen kimseye aldırmıyorsun.' },
+    { number: 9, arabic: 'وَهُوَ يَخْشَىٰ', turkish: 'Sen, Allah\'tan korkup sana koşarak gelen kimseye aldırmıyorsun.' },
+    { number: 10, arabic: 'فَأَنتَ عَنْهُ تَلَهَّىٰ', turkish: 'Sen, Allah\'tan korkup sana koşarak gelen kimseye aldırmıyorsun.' },
+    { number: 11, arabic: 'كَلَّآ إِنَّهَا تَذْكِرَةٌۭ', turkish: 'Dikkat et; bu Kuran bir öğüttür.' },
+    { number: 12, arabic: 'فَمَن شَآءَ ذَكَرَهُۥ', turkish: 'Dileyen onu öğüt kabul eder.' },
+    { number: 13, arabic: 'فِى صُحُفٍۢ مُّكَرَّمَةٍۢ', turkish: 'O, kutsal kılınmış, yüceltilmiş, arınmış sahifeler üzerindedir.' },
+    { number: 14, arabic: 'مَّرْفُوعَةٍۢ مُّطَهَّرَةٍۭ', turkish: 'O, kutsal kılınmış, yüceltilmiş, arınmış sahifeler üzerindedir.' },
+    { number: 15, arabic: 'بِأَيْدِى سَفَرَةٍۢ', turkish: 'İyi kimseler, saygıdeğer elçilerin eliyle yazılmıştır.' },
+    { number: 16, arabic: 'كِرَامٍۭ بَرَرَةٍۢ', turkish: 'İyi kimseler, saygıdeğer elçilerin eliyle yazılmıştır.' },
+    { number: 17, arabic: 'قُتِلَ ٱلْإِنسَٰنُ مَآ أَكْفَرَهُۥ', turkish: 'Canı çıksın o insanın, o ne nankördür!' },
+    { number: 18, arabic: 'مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ', turkish: 'Allah onu hangi şeyden yaratmış?' },
+    { number: 19, arabic: 'مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ', turkish: 'Onu meniden yaratıp merhalelerden geçirerek ona şekil vermiş;' },
+    { number: 20, arabic: 'ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ', turkish: 'Sonra, yolu ona kolaylaştırmıştır.' },
+    { number: 21, arabic: 'ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ', turkish: 'Sonra onu öldürür ve kabre koyar.' },
+    { number: 22, arabic: 'ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ', turkish: 'Sonra, dilediği zaman onu tekrar diriltir.' },
+    { number: 23, arabic: 'كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ', turkish: 'Hayır; Allah\'ın kendisine buyurduğunu hala yerine getirmemiştir.' },
+    { number: 24, arabic: 'فَلْيَنظُرِ ٱلْإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ', turkish: 'İnsan, yiyeceğine bir baksın;' },
+    { number: 25, arabic: 'أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّۭا', turkish: 'Doğrusu suyu bol bol indirmekteyiz.' },
+    { number: 26, arabic: 'ثُمَّ شَقَقْنَا ٱلْأَرْضَ شَقًّۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 27, arabic: 'فَأَنۢبَتْنَا فِيهَا حَبًّۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 28, arabic: 'وَعِنَبًۭا وَقَضْبًۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 29, arabic: 'وَزَيْتُونًۭا وَنَخْلًۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 30, arabic: 'وَحَدَآئِقَ غُلْبًۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 31, arabic: 'وَفَٰكِهَةًۭ وَأَبًّۭا', turkish: 'Sonra yeryüzünü iyice yarmakta ve orada taneli ekinler, üzümler, sebzeler, zeytin, hurma ağaçları ve bahçelerde koca koca ağaçlı meyveler ve çayırlar bitirmekteyiz.' },
+    { number: 32, arabic: 'مَّتَٰعًۭا لَّكُمْ وَلِأَنْعَٰمِكُمْ', turkish: 'Bunlar sizin ve hayvanlarınız için geçimliktir.' },
+    { number: 33, arabic: 'فَإِذَا جَآءَتِ ٱلصَّآخَّةُ', turkish: 'O muazzam gürültü, kıyamet kopup geldiği zaman;' },
+    { number: 34, arabic: 'يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ', turkish: 'O gün, kişi kardeşinden, annesinden, babasından, karısından ve oğullarından, kaçar.' },
+    { number: 35, arabic: 'وَأُمِّهِۦ وَأَبِيهِ', turkish: 'O gün, kişi kardeşinden, annesinden, babasından, karısından ve oğullarından, kaçar.' },
+    { number: 36, arabic: 'وَصَٰحِبَتِهِۦ وَبَنِيهِ', turkish: 'O gün, kişi kardeşinden, annesinden, babasından, karısından ve oğullarından, kaçar.' },
+    { number: 37, arabic: 'لِكُلِّ ٱمْرِئٍۢ مِّنْهُمْ يَوْمَئِذٍۢ شَأْنٌۭ يُغْنِيهِ', turkish: 'O gün, herkesin kendine yeter derdi vardır.' },
+    { number: 38, arabic: 'وُجُوهٌۭ يَوْمَئِذٍۢ مُّسْفِرَةٌۭ', turkish: 'O gün bir takım yüzler aydınlıktır, gülmekte ve sevinmektedir.' },
+    { number: 39, arabic: 'ضَاحِكَةٌۭ مُّسْتَبْشِرَةٌۭ', turkish: 'O gün bir takım yüzler aydınlıktır, gülmekte ve sevinmektedir.' },
+    { number: 40, arabic: 'وَوُجُوهٌۭ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌۭ', turkish: 'O gün birtakım yüzler de tozlanmış ve onları karanlık bürümüştür.' },
+    { number: 41, arabic: 'تَرْهَقُهَا قَتَرَةٌ', turkish: 'O gün birtakım yüzler de tozlanmış ve onları karanlık bürümüştür.' },
+    { number: 42, arabic: 'أُو۟لَٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ', turkish: 'İşte bunlar inkarcı olanlar, Allah\'ın buyruğundan çıkanlardır.' },
+  ]
+};
+
+registerSurah(surah080);
