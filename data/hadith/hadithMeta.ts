@@ -1,9 +1,10 @@
 // Hadis Veri Modeli - Kütüb-i Sitte + El-Muvattâ
-// Async JSON Asset Loading — Veriler assets/data/hadith/*.json dosyalarından yüklenir
+// Async JSON Asset Loading — Veriler assets/data/hadith/*.hdata dosyalarından yüklenir
 // JS bundle'a dahil EDİLMEZ, runtime'da okunur
 
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system';
+import { Platform } from 'react-native';
 
 export interface HadithEntry {
   /** Hadis numarası */
@@ -55,32 +56,85 @@ export function registerHadithBook(book: HadithBookData): void {
   hadithBooks.set(book.id, book);
 }
 
-/** Tek bir kitabı JSON asset'ten yükle (async) */
+/** Tek bir kitabı JSON asset'ten yükle (async) — çoklu fallback stratejisi */
 async function loadBookAsync(id: string): Promise<HadithBookData | undefined> {
   if (hadithBooks.has(id)) return hadithBooks.get(id);
   const moduleId = assetModules[id];
-  if (!moduleId) return undefined;
+  if (!moduleId) {
+    console.warn(`[Hadis] Asset modül bulunamadı: ${id}`);
+    return undefined;
+  }
+
   try {
     const asset = Asset.fromModule(moduleId);
-    await asset.downloadAsync();
-    if (!asset.localUri) return undefined;
-    const json = await FileSystem.readAsStringAsync(asset.localUri);
-    const data: HadithBookData = JSON.parse(json);
-    hadithBooks.set(id, data);
-    return data;
+
+    // Strateji 1: fetch ile asset URI'den yükle (web + Android)
+    try {
+      // Web'de ve bazı Android durumlarında doğrudan URI üzerinden fetch çalışır
+      if (asset.uri) {
+        const resp = await fetch(asset.uri);
+        if (resp.ok) {
+          const data: HadithBookData = await resp.json();
+          hadithBooks.set(id, data);
+          console.log(`[Hadis] ✓ ${id} yüklendi (fetch/uri, ${data.totalHadiths} hadis)`);
+          return data;
+        }
+      }
+    } catch (e1) {
+      console.log(`[Hadis] fetch/uri başarısız (${id}), downloadAsync deneniyor...`);
+    }
+
+    // Strateji 2: downloadAsync → localUri → fetch
+    try {
+      await asset.downloadAsync();
+      const localUri = asset.localUri;
+      if (localUri) {
+        const resp = await fetch(localUri);
+        if (resp.ok) {
+          const data: HadithBookData = await resp.json();
+          hadithBooks.set(id, data);
+          console.log(`[Hadis] ✓ ${id} yüklendi (fetch/localUri, ${data.totalHadiths} hadis)`);
+          return data;
+        }
+      }
+    } catch (e2) {
+      console.log(`[Hadis] fetch/localUri başarısız (${id}), FileSystem deneniyor...`);
+    }
+
+    // Strateji 3: downloadAsync → localUri → FileSystem.readAsStringAsync
+    try {
+      if (!asset.localUri) await asset.downloadAsync();
+      if (asset.localUri) {
+        const json = await FileSystem.readAsStringAsync(asset.localUri);
+        const data: HadithBookData = JSON.parse(json);
+        hadithBooks.set(id, data);
+        console.log(`[Hadis] ✓ ${id} yüklendi (FileSystem, ${data.totalHadiths} hadis)`);
+        return data;
+      }
+    } catch (e3) {
+      console.log(`[Hadis] FileSystem başarısız (${id})`);
+    }
+
+    console.warn(`[Hadis] ✗ ${id} — tüm yükleme stratejileri başarısız. Platform: ${Platform.OS}`);
+    return undefined;
   } catch (e) {
-    console.warn(`Hadis kitabı yüklenemedi: ${id}`, e);
+    console.warn(`[Hadis] ✗ Kritik hata (${id}):`, e);
     return undefined;
   }
 }
 
-/** Tüm kitapları paralel yükle */
+/** Tüm kitapları seriyle yükle (bellek dostu) */
 async function loadAllBooksAsync(): Promise<void> {
   if (_allLoaded) return;
   if (_loadAllPromise) return _loadAllPromise;
   _loadAllPromise = (async () => {
     const ids = Object.keys(assetModules);
-    await Promise.all(ids.map(id => loadBookAsync(id)));
+    let loaded = 0;
+    for (const id of ids) {
+      const result = await loadBookAsync(id);
+      if (result) loaded++;
+    }
+    console.log(`[Hadis] Toplam: ${loaded}/${ids.length} kitap yüklendi`);
     _allLoaded = true;
   })();
   return _loadAllPromise;
