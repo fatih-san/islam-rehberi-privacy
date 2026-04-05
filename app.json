@@ -74,7 +74,8 @@
         }
       ],
       "./plugins/fix-package-name",
-      "./plugins/fix-hdata-compression"
+      "./plugins/fix-hdata-compression",
+      "expo-updates"
     ],
     "experiments": {
       "typedRoutes": true
@@ -87,6 +88,15 @@
       "eas": {
         "projectId": "811cae9f-ed37-40f9-806e-77f2cb35b251"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/811cae9f-ed37-40f9-806e-77f2cb35b251",
+      "enabled": true,
+      "fallbackToCacheTimeout": 3000,
+      "checkAutomatically": "ON_LOAD"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
