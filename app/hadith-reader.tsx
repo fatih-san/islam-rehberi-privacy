@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-    FlatList, ScrollView, StatusBar, StyleSheet, TextInput,
+    ActivityIndicator, FlatList, ScrollView, StatusBar, StyleSheet, TextInput,
     TouchableOpacity, View,
 } from 'react-native';
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
@@ -11,8 +11,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import {
-    getAllHadithBooks, getHadithBook, getHadithsBySection, searchInBook,
-    type HadithEntry
+    getAllHadithBooksAsync, getHadithBook,
+    getHadithsBySection, searchInBook,
+    type HadithBookData, type HadithEntry
 } from '@/data/hadith/hadithIndex';
 
 // Kitap görsel bilgileri
@@ -33,15 +34,21 @@ export default function HadithReaderScreen() {
   const [selectedSection, setSelectedSection] = useState<number>(0);
   const [selectedHadith, setSelectedHadith] = useState<HadithEntry | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [kutubSitte, setKutubSitte] = useState<HadithBookData[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  // Kütüb-i Sitte kitapları (Muvatta hariç — o fıkıh bölümünde)
-  const kutubSitte = useMemo(() => {
-    return getAllHadithBooks().filter(b => b.id !== 'malik');
+  // Kitapları async yükle
+  useEffect(() => {
+    (async () => {
+      const books = await getAllHadithBooksAsync();
+      setKutubSitte(books.filter(b => b.id !== 'malik'));
+      setLoading(false);
+    })();
   }, []);
 
   const selectedBook = useMemo(() => {
     return selectedBookId ? getHadithBook(selectedBookId) : undefined;
-  }, [selectedBookId]);
+  }, [selectedBookId, kutubSitte]);
 
   // Bölümlerin hadis sayısını hesapla
   const sectionList = useMemo(() => {
@@ -104,11 +111,26 @@ export default function HadithReaderScreen() {
           <ThemedText style={styles.introTitle}>📚 Kütüb-i Sitte</ThemedText>
           <ThemedText style={styles.introText}>
             İslam'ın en güvenilir altı hadis kitabı. Hz. Peygamber'in (s.a.v.) sözlerini,
-            fiillerini ve tasviplerini derleyen en muteber kaynaklar. Toplam{' '}
-            {kutubSitte.reduce((s, b) => s + b.totalHadiths, 0).toLocaleString('tr-TR')} hadis.
+            fiillerini ve tasviplerini derleyen en muteber kaynaklar.{!loading && ` Toplam ${kutubSitte.reduce((s, b) => s + b.totalHadiths, 0).toLocaleString('tr-TR')} hadis.`}
           </ThemedText>
         </Animated.View>
 
+        {loading ? (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <ActivityIndicator size="large" color="#1A6B8A" />
+            <ThemedText style={{ marginTop: 12, color: '#666' }}>Hadis verileri yükleniyor...</ThemedText>
+          </View>
+        ) : kutubSitte.length === 0 ? (
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 32 }}>
+            <Ionicons name="alert-circle-outline" size={48} color="#1A6B8A" />
+            <ThemedText style={{ marginTop: 12, color: '#333', fontSize: 16, fontWeight: '700', textAlign: 'center' }}>
+              Hadis verileri yüklenemedi
+            </ThemedText>
+            <ThemedText style={{ marginTop: 8, color: '#666', fontSize: 14, textAlign: 'center', lineHeight: 20 }}>
+              Veri dosyaları okunamadı. Lütfen uygulamayı kapatıp yeniden açın.
+            </ThemedText>
+          </View>
+        ) : (
         <FlatList
           data={kutubSitte}
           keyExtractor={item => item.id}
@@ -139,6 +161,7 @@ export default function HadithReaderScreen() {
             );
           }}
         />
+        )}
       </SafeAreaView>
     );
   }

@@ -1,4 +1,3 @@
-import '../data/hadith/hadithIndex'; // Kütüb-i Sitte verilerini yükle
 import { getSurah } from '../data/quran/quranIndex';
 import { searchSurahByName } from '../data/quran/quranMeta';
 import { databaseService } from './database';
@@ -314,7 +313,7 @@ export class IslamicAI {
     const isContinuation = /^(devam\s*et|daha\s*detaylı|detaylı\s*anlat|açıkla|daha\s*fazla|evet\s*devam|devam|daha\s*fazla\s*bilgi|genişlet|ayrıntı|detay\s*ver|sürdür|daha\s*ayrıntılı)[\s!.?]*$/i.test(q);
     if (isContinuation && this.lastAIResponse && this.lastAskedQuestion) {
       // Aynı konu hakkında daha geniş arama yap
-      const expandedResults = this.buildSmartResponse(this.lastAskedQuestion, analysis, true);
+      const expandedResults = await this.buildSmartResponse(this.lastAskedQuestion, analysis, true);
       if (expandedResults) {
         this.lastAIResponse = expandedResults;
         return {
@@ -370,7 +369,7 @@ export class IslamicAI {
     }
 
     // 2) BM25 ile akıllı arama — tüm kaynakları tara
-    const searchResults = smartSearch.searchAll(query, 12);
+    const searchResults = await smartSearch.searchAll(query, 12);
 
     // 3) QA Cache yüksek eşleşme → anında cevap (API çağrısı yok)
     const qaHit = searchResults.find(r => r.type === 'qaCache' && r.score > 4);
@@ -468,9 +467,9 @@ export class IslamicAI {
   }
 
   // ═══ DEVAM / GENİŞLETME İÇİN AKILLI YANIT (BM25 ile) ═══
-  private buildSmartResponse(query: string, _analysis: QueryAnalysis, expanded: boolean): string | null {
+  private async buildSmartResponse(query: string, _analysis: QueryAnalysis, expanded: boolean): Promise<string | null> {
     const limit = expanded ? 15 : 8;
-    const results = smartSearch.searchAll(query, limit);
+    const results = await smartSearch.searchAll(query, limit);
     if (results.length === 0) return null;
     return composeLocalResponse(query, results);
   }

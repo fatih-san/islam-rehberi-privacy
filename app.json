@@ -13,7 +13,6 @@
       "android"
     ],
     "description": "Kuran, Hadis ve İslam fıkhı konularında yapay zeka destekli rehber. 6236 ayet, 36.000+ hadis, 100+ fıkıh konusu, 120+ dua ile İslami bilgiye anında ulaşın.",
-    "githubUrl": "",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.islamrehberi.ai",
@@ -37,19 +36,7 @@
       "versionCode": 1,
       "permissions": [
         "android.permission.RECORD_AUDIO"
-      ],
-      "blockedPermissions": [
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.CAMERA",
-        "android.permission.READ_CONTACTS",
-        "android.permission.READ_PHONE_STATE"
-      ],
-      "config": {
-        "googleMaps": {}
-      }
+      ]
     },
     "web": {
       "output": "static",
@@ -85,7 +72,9 @@
         {
           "enableFTS": true
         }
-      ]
+      ],
+      "./plugins/fix-package-name",
+      "./plugins/fix-hdata-compression"
     ],
     "experiments": {
       "typedRoutes": true

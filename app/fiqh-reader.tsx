@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-    FlatList, ScrollView, StatusBar, StyleSheet, TextInput,
+    ActivityIndicator, FlatList, ScrollView, StatusBar, StyleSheet, TextInput,
     TouchableOpacity, View,
 } from 'react-native';
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
@@ -11,8 +11,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import {
-    getHadithBook, getHadithsBySection, searchInBook,
-    type HadithEntry,
+    getHadithBookAsync, getHadithsBySection, searchInBook,
+    type HadithBookData, type HadithEntry,
 } from '@/data/hadith/hadithIndex';
 
 type ViewMode = 'sections' | 'hadiths' | 'detail';
@@ -22,9 +22,17 @@ export default function FiqhReaderScreen() {
   const [selectedSection, setSelectedSection] = useState<number>(0);
   const [selectedHadith, setSelectedHadith] = useState<HadithEntry | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [muwatta, setMuwatta] = useState<HadithBookData | undefined>(undefined);
+  const [loading, setLoading] = useState(true);
 
-  // El-Muvattâ verisi
-  const muwatta = useMemo(() => getHadithBook('malik'), []);
+  // El-Muvattâ verisini async yükle
+  useEffect(() => {
+    (async () => {
+      const book = await getHadithBookAsync('malik');
+      setMuwatta(book);
+      setLoading(false);
+    })();
+  }, []);
 
   // Bölüm listesi
   const sectionList = useMemo(() => {
@@ -63,10 +71,35 @@ export default function FiqhReaderScreen() {
     }
   }, [viewMode, searchQuery]);
 
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <ActivityIndicator size="large" color="#1A6B8A" />
+          <ThemedText style={{ marginTop: 12, color: '#666' }}>El-Muvattâ yükleniyor...</ThemedText>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   if (!muwatta) {
     return (
       <SafeAreaView style={styles.container}>
-        <ThemedText style={{ textAlign: 'center', marginTop: 50 }}>Veri yükleniyor...</ThemedText>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 32 }}>
+          <Ionicons name="alert-circle-outline" size={48} color="#B8860B" />
+          <ThemedText style={{ marginTop: 12, color: '#333', fontSize: 16, fontWeight: '700', textAlign: 'center' }}>
+            El-Muvattâ yüklenemedi
+          </ThemedText>
+          <ThemedText style={{ marginTop: 8, color: '#666', fontSize: 14, textAlign: 'center', lineHeight: 20 }}>
+            Veri dosyası okunamadı. Lütfen uygulamayı kapatıp yeniden açın.
+          </ThemedText>
+          <TouchableOpacity
+            style={{ marginTop: 20, backgroundColor: '#8B5E3C', paddingHorizontal: 24, paddingVertical: 10, borderRadius: 8 }}
+            onPress={() => router.back()}
+          >
+            <ThemedText style={{ color: 'white', fontWeight: '700' }}>Geri Dön</ThemedText>
+          </TouchableOpacity>
+        </View>
       </SafeAreaView>
     );
   }

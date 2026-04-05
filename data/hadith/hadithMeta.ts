@@ -1,4 +1,9 @@
 // Hadis Veri Modeli - Kütüb-i Sitte + El-Muvattâ
+// Async JSON Asset Loading — Veriler assets/data/hadith/*.json dosyalarından yüklenir
+// JS bundle'a dahil EDİLMEZ, runtime'da okunur
+
+import { Asset } from 'expo-asset';
+import * as FileSystem from 'expo-file-system';
 
 export interface HadithEntry {
   /** Hadis numarası */
@@ -27,12 +32,61 @@ export interface HadithBookData {
   hadiths: HadithEntry[];
 }
 
+// ====== JSON Asset Referansları ======
+// require() burada sadece Metro asset ID'si döndürür (dosya inline EDİLMEZ)
+// Gerçek veri yüklemesi runtime'da expo-asset + expo-file-system ile yapılır
+
+const assetModules: Record<string, number> = {
+  bukhari: require('../../assets/data/hadith/bukhari.hdata'),
+  muslim: require('../../assets/data/hadith/muslim.hdata'),
+  tirmidhi: require('../../assets/data/hadith/tirmidhi.hdata'),
+  abudawud: require('../../assets/data/hadith/abudawud.hdata'),
+  nasai: require('../../assets/data/hadith/nasai.hdata'),
+  ibnmajah: require('../../assets/data/hadith/ibnmajah.hdata'),
+  malik: require('../../assets/data/hadith/malik.hdata'),
+};
+
 // ====== Registry ======
 const hadithBooks = new Map<string, HadithBookData>();
+let _allLoaded = false;
+let _loadAllPromise: Promise<void> | null = null;
 
 export function registerHadithBook(book: HadithBookData): void {
   hadithBooks.set(book.id, book);
 }
+
+/** Tek bir kitabı JSON asset'ten yükle (async) */
+async function loadBookAsync(id: string): Promise<HadithBookData | undefined> {
+  if (hadithBooks.has(id)) return hadithBooks.get(id);
+  const moduleId = assetModules[id];
+  if (!moduleId) return undefined;
+  try {
+    const asset = Asset.fromModule(moduleId);
+    await asset.downloadAsync();
+    if (!asset.localUri) return undefined;
+    const json = await FileSystem.readAsStringAsync(asset.localUri);
+    const data: HadithBookData = JSON.parse(json);
+    hadithBooks.set(id, data);
+    return data;
+  } catch (e) {
+    console.warn(`Hadis kitabı yüklenemedi: ${id}`, e);
+    return undefined;
+  }
+}
+
+/** Tüm kitapları paralel yükle */
+async function loadAllBooksAsync(): Promise<void> {
+  if (_allLoaded) return;
+  if (_loadAllPromise) return _loadAllPromise;
+  _loadAllPromise = (async () => {
+    const ids = Object.keys(assetModules);
+    await Promise.all(ids.map(id => loadBookAsync(id)));
+    _allLoaded = true;
+  })();
+  return _loadAllPromise;
+}
+
+// ====== Senkron getter'lar (cache'den, önce loadAllBooksAsync çağrılmalı) ======
 
 export function getHadithBook(id: string): HadithBookData | undefined {
   return hadithBooks.get(id);
@@ -43,7 +97,28 @@ export function getAllHadithBooks(): HadithBookData[] {
 }
 
 export function getHadithBookIds(): string[] {
-  return Array.from(hadithBooks.keys());
+  return Object.keys(assetModules);
+}
+
+// ====== Async getter'lar ======
+
+export async function getHadithBookAsync(id: string): Promise<HadithBookData | undefined> {
+  return hadithBooks.get(id) || await loadBookAsync(id);
+}
+
+export async function getAllHadithBooksAsync(): Promise<HadithBookData[]> {
+  await loadAllBooksAsync();
+  return Array.from(hadithBooks.values());
+}
+
+/** Tüm hadis verilerini önceden yükle */
+export async function preloadAllHadith(): Promise<void> {
+  await loadAllBooksAsync();
+}
+
+/** Veriler yüklü mü? */
+export function isHadithLoaded(): boolean {
+  return _allLoaded;
 }
 
 /** Bir kitapta hadis ara */

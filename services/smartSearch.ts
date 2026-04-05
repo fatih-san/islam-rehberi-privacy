@@ -6,7 +6,7 @@
 import { duaDatabase } from '../data/duaData';
 import { encyclopediaDatabase } from '../data/encyclopediaData';
 import { fiqhDatabase } from '../data/fiqhData';
-import { getAllHadithBooks } from '../data/hadith/hadithMeta';
+import { getAllHadithBooksAsync, getHadithBook } from '../data/hadith/hadithMeta';
 import { islamicKnowledgeBase } from '../data/islamicKnowledge';
 import '../data/quran/quranIndex';
 import { getSurah, surahMeta } from '../data/quran/quranMeta';
@@ -184,6 +184,7 @@ class SmartSearchEngine {
 
   private _initialized = false;
   private _hadithBuilt = false;
+  private _hadithBuilding: Promise<void> | null = null;
   private _quranBuilt = false;
 
   initialize(): void {
@@ -203,9 +204,11 @@ class SmartSearchEngine {
     // Büyük indeksler — tembel yükleme (ilk aramada)
   }
 
-  private ensureHadith(): void {
+  private async ensureHadith(): Promise<void> {
     if (this._hadithBuilt) return;
-    this.buildHadithIndex();
+    if (this._hadithBuilding) return this._hadithBuilding;
+    this._hadithBuilding = this.buildHadithIndex();
+    await this._hadithBuilding;
     this._hadithBuilt = true;
   }
 
@@ -215,9 +218,9 @@ class SmartSearchEngine {
     this._quranBuilt = true;
   }
 
-  private buildHadithIndex(): void {
+  private async buildHadithIndex(): Promise<void> {
     try {
-      const books = getAllHadithBooks();
+      const books = await getAllHadithBooksAsync();
       for (const book of books) {
         const sections = book.sections || {};
         for (const h of book.hadiths) {
@@ -360,9 +363,9 @@ class SmartSearchEngine {
     }));
   }
 
-  searchHadith(query: string, limit = 5): SearchResult[] {
+  async searchHadith(query: string, limit = 5): Promise<SearchResult[]> {
     if (!this._initialized) this.initialize();
-    this.ensureHadith();
+    await this.ensureHadith();
     return this.hadithIdx.search(query, limit).map(r => ({
       id: r.id,
       score: r.score,
@@ -440,10 +443,12 @@ class SmartSearchEngine {
     }));
   }
 
-  searchAll(query: string, limit = 10): SearchResult[] {
+  async searchAll(query: string, limit = 10): Promise<SearchResult[]> {
     if (!this._initialized) this.initialize();
-    this.ensureHadith();
+    await this.ensureHadith();
     this.ensureQuran();
+
+    const hadithResults = await this.searchHadith(query, 3);
 
     const all: SearchResult[] = [
       ...this.searchQACache(query, 2),
@@ -453,7 +458,7 @@ class SmartSearchEngine {
       ...this.searchDua(query, 3),
       ...this.searchSiyer(query, 2),
       ...this.searchSahabe(query, 2),
-      ...this.searchHadith(query, 3),
+      ...hadithResults,
       ...this.searchQuran(query, 3),
     ];
 
@@ -481,8 +486,7 @@ class SmartSearchEngine {
 
   private getHadithText(id: string): string {
     const [bookId, nStr] = id.split('_');
-    const books = getAllHadithBooks();
-    const book = books.find(b => b.id === bookId);
+    const book = getHadithBook(bookId);
     if (!book) return '';
     const hadith = book.hadiths.find(h => h.n === parseInt(nStr, 10));
     return hadith?.tr || '';

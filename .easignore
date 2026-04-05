@@ -1,0 +1,39 @@
+# EAS Build'e gönderilmeyecek dosyalar
+
+# Artık JSON kullanılıyor, büyük TS hadis dosyaları gereksiz
+data/hadith/generated/bukhari.ts
+data/hadith/generated/muslim.ts
+data/hadith/generated/tirmidhi.ts
+data/hadith/generated/abudawud.ts
+data/hadith/generated/nasai.ts
+data/hadith/generated/ibnmajah.ts
+data/hadith/generated/malik.ts
+data/hadith/generated/index.ts
+
+# Eski yedek Kur'an dosyaları
+data/quran/juzAmma.ts
+data/quran/juzAmma2.ts
+data/quran/surah001.ts
+data/quran/surah002.ts
+data/quran/surah003.ts
+data/quran/surah004.ts
+data/quran/surah005_006.ts
+data/quran/surah007_009.ts
+data/quran/surah010_016.ts
+data/quran/surah017_020.ts
+data/quran/surah021_025.ts
+data/quran/surah026_030.ts
+data/quran/surah031_035.ts
+data/quran/surah036_040.ts
+data/quran/surah041_045.ts
+data/quran/surah046_050.ts
+data/quran/surah051_060.ts
+data/quran/surah061_070.ts
+data/quran/surah071_077.ts
+
+# Scriptler build'de gereksiz
+scripts/
+
+# Android yerel klasörü (EAS zaten oluşturur)
+android/
+ios/

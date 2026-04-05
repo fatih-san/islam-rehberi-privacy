@@ -1,9 +1,10 @@
 // Kütüb-i Sitte + El-Muvattâ - Hadis veri yükleyici
-// Bu dosyayı import etmek tüm hadis verilerini yükler
-
-import './generated';
+// Async JSON asset loading — büyük veriler runtime'da yüklenir
 
 export {
-    getAllHadithBooks, getHadithBook, getHadithBookIds, getHadithsBySection, getLoadedBookCount, getTotalHadithCount, registerHadithBook, searchAllBooks, searchInBook, type HadithBookData, type HadithEntry
+    getAllHadithBooks, getAllHadithBooksAsync, getHadithBook, getHadithBookAsync,
+    getHadithBookIds, getHadithsBySection, getLoadedBookCount, getTotalHadithCount,
+    isHadithLoaded, preloadAllHadith, registerHadithBook, searchAllBooks, searchInBook,
+    type HadithBookData, type HadithEntry
 } from './hadithMeta';
 
