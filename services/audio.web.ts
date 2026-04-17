@@ -1,5 +1,10 @@
 // Web-specific audio service using Web APIs (no expo-av or expo-speech dependency)
 
+export type TranscriptionErrorCode =
+  | 'PERMISSION_DENIED' | 'RECORD_FAILED' | 'TOO_SHORT' | 'SILENT'
+  | 'NO_FILE' | 'FILE_TOO_SMALL' | 'NO_API_KEY' | 'GEMINI_ERROR'
+  | 'GROQ_ERROR' | 'NO_SPEECH' | 'TIMEOUT' | 'UNKNOWN';
+
 export interface VoiceSettings {
   language: string;
   speed: number;
@@ -214,6 +219,13 @@ export class AudioService {
       console.error('Cleanup error:', error);
     }
   }
+
+  // Uyumluluk metotları (native audio.ts ile aynı arayüz)
+  async beginListening(): Promise<boolean> { return this.startRecording(); }
+  async finishListeningAndTranscribe(): Promise<string | null> { return this.startLiveSpeechRecognition(); }
+  getLastTranscriptionError(): TranscriptionErrorCode | null { return null; }
+  getRecordingDurationMs(): number { return 0; }
+  getAverageMeterLevel(): number { return -160; }
 }
 
 export const audioService = new AudioService();

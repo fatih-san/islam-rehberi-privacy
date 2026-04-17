@@ -1,5 +1,5 @@
 import { ThemedText } from '@/components/themed-text';
-import { audioService, VoiceSettings } from '@/services/audio';
+import { audioService, TranscriptionErrorCode, VoiceSettings } from '@/services/audio';
 import { databaseService } from '@/services/database';
 import { IslamicAI } from '@/services/islamicAI';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,15 +9,15 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Dimensions,
-  FlatList,
-  Platform,
-  Animated as RNAnimated,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  Vibration,
-  View
+    Dimensions,
+    FlatList,
+    Platform,
+    Animated as RNAnimated,
+    StyleSheet,
+    TextInput,
+    TouchableOpacity,
+    Vibration,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -46,6 +46,9 @@ export default function LiveChatScreen() {
   const flatListRef = useRef<FlatList>(null);
   const islamicAI = useRef(new IslamicAI()).current;
   const isMountedRef = useRef(true);
+  const maxRecordTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Stale closure sorununu önlemek için state'i ref ile de tutar
+  const conversationStateRef = useRef<ConversationState>('idle');
 
   // Orb animasyonlari
   const orbScale = useRef(new RNAnimated.Value(1)).current;
@@ -64,8 +67,15 @@ export default function LiveChatScreen() {
     isMountedRef.current = true;
     initializeSession();
     startIdleBreathing();
+    // Sayfa açılınca kısa bir gecikmeyle otomatik dinlemeye başla
+    const autoStartTimer = setTimeout(() => {
+      if (isMountedRef.current) {
+        startListening();
+      }
+    }, 1200);
     return () => {
       isMountedRef.current = false;
+      clearTimeout(autoStartTimer);
       stopAllAnimations();
       audioService.cleanup();
     };
@@ -267,8 +277,17 @@ export default function LiveChatScreen() {
 
   // ========== SES ISLEMLERI ==========
 
+  const setStateAndRef = (state: ConversationState) => {
+    conversationStateRef.current = state;
+    setConversationState(state);
+  };
+
   const startListening = async () => {
-    if (conversationState !== 'idle') return;
+    // Ref kullan: stale closure sorununu önler
+    if (conversationStateRef.current !== 'idle') {
+      console.log('startListening atlandı, mevcut state:', conversationStateRef.current);
+      return;
+    }
 
     try {
       // Önce izin kontrol et
@@ -278,14 +297,56 @@ export default function LiveChatScreen() {
         return;
       }
 
-      setConversationState('listening');
-      showSubtitle('🎤 Dinliyorum... (5 saniye konuşun)');
+      // Dinlemeyi başlat (on-device STT birincil, API fallback)
+      const started = await audioService.beginListening((partialText) => {
+        // Canlı partial transcript göster
+        if (isMountedRef.current && conversationStateRef.current === 'listening') {
+          showSubtitle('🎤 ' + partialText);
+        }
+      });
+      if (!started) {
+        showSubtitle('Mikrofon başlatılamadı. Tekrar deneyin.');
+        return;
+      }
+
+      setStateAndRef('listening');
+      showSubtitle('🎤 Dinliyorum... Durdurmak için dokunun');
 
       if (Platform.OS !== 'web') {
         Vibration.vibrate(100);
       }
 
-      const transcribedText = await audioService.recognizeSpeech(5000);
+      // Maksimum 30 saniye sonra otomatik durdur (güvenlik)
+      maxRecordTimerRef.current = setTimeout(() => {
+        if (isMountedRef.current && audioService.getIsRecording()) {
+          finishListening();
+        }
+      }, 30000);
+    } catch (error) {
+      console.error('Listening error:', error);
+      if (isMountedRef.current) {
+        setStateAndRef('idle');
+        showSubtitle('Bir hata olustu.');
+      }
+    }
+  };
+
+  // Dinlemeyi bitir ve transkript et
+  const finishListening = async () => {
+    if (maxRecordTimerRef.current) {
+      clearTimeout(maxRecordTimerRef.current);
+      maxRecordTimerRef.current = null;
+    }
+
+    try {
+      setStateAndRef('processing');
+      showSubtitle('Sesiniz işleniyor...');
+
+      if (Platform.OS !== 'web') {
+        Vibration.vibrate(50);
+      }
+
+      const transcribedText = await audioService.finishListeningAndTranscribe();
 
       if (!isMountedRef.current) return;
 
@@ -293,35 +354,57 @@ export default function LiveChatScreen() {
         showSubtitle('"' + transcribedText.trim() + '"');
         await processUserInput(transcribedText.trim());
       } else {
-        setConversationState('idle');
-        showSubtitle('Ses algilanamadi. Tekrar deneyin.');
-        setTimeout(() => {
-          if (isMountedRef.current) hideSubtitle();
-        }, 2000);
+        setStateAndRef('idle');
+
+        // Hata tipine göre uygun mesaj göster
+        const errCode: TranscriptionErrorCode | null = audioService.getLastTranscriptionError();
+        const errMsg = getTranscriptionErrorMessage(errCode);
+        showSubtitle(errMsg);
+
+        // Kalıcı hatalar (API key yok, izin yok) → otomatik dinleme YAPMA
+        const permanentErrors: TranscriptionErrorCode[] = ['NO_API_KEY', 'PERMISSION_DENIED'];
+        const isPermanent = errCode !== null && permanentErrors.includes(errCode);
+
+        if (!isPermanent && autoListenEnabled && !showTextInput) {
+          setTimeout(() => {
+            if (isMountedRef.current && conversationStateRef.current === 'idle') {
+              showSubtitle('Sizi dinliyorum...');
+              startListening();
+            }
+          }, 2500);
+        } else {
+          setTimeout(() => {
+            if (isMountedRef.current) hideSubtitle();
+          }, isPermanent ? 6000 : 2500);
+        }
       }
     } catch (error) {
-      console.error('Listening error:', error);
+      console.error('finishListening error:', error);
       if (isMountedRef.current) {
-        setConversationState('idle');
-        showSubtitle('Bir hata olustu.');
+        setStateAndRef('idle');
+        showSubtitle('Bir hata oluştu.');
       }
     }
   };
 
   const stopListening = async () => {
+    if (maxRecordTimerRef.current) {
+      clearTimeout(maxRecordTimerRef.current);
+      maxRecordTimerRef.current = null;
+    }
     try {
       await audioService.cancelRecording();
-      setConversationState('idle');
+      setStateAndRef('idle');
       showSubtitle('Mikrofona dokunun...');
     } catch (error) {
       console.error('Stop listening error:', error);
-      setConversationState('idle');
+      setStateAndRef('idle');
     }
   };
 
   const processUserInput = async (text: string) => {
     addUserMessage(text);
-    setConversationState('processing');
+    setStateAndRef('processing');
     showSubtitle('Dusunuyorum...');
 
     try {
@@ -356,7 +439,7 @@ export default function LiveChatScreen() {
         /* ignore */
       }
 
-      setConversationState('speaking');
+      setStateAndRef('speaking');
       try {
         const voiceSettings: VoiceSettings = {
           language: 'tr-TR',
@@ -370,14 +453,16 @@ export default function LiveChatScreen() {
 
       if (isMountedRef.current) {
         if (autoListenEnabled && !showTextInput) {
+          // Önce idle'a geç, sonra dinlemeye başla
+          setStateAndRef('idle');
           showSubtitle('Sizi dinliyorum...');
           setTimeout(() => {
-            if (isMountedRef.current) {
+            if (isMountedRef.current && conversationStateRef.current === 'idle') {
               startListening();
             }
           }, 600);
         } else {
-          setConversationState('idle');
+          setStateAndRef('idle');
           showSubtitle('Mikrofona dokunun...');
         }
       }
@@ -385,7 +470,7 @@ export default function LiveChatScreen() {
       console.error('AI Error:', error);
       if (isMountedRef.current) {
         addAIMessage('Uzgunum, bir hata olustu. Lutfen tekrar deneyin.');
-        setConversationState('idle');
+        setStateAndRef('idle');
         showSubtitle('Bir hata olustu.');
       }
     }
@@ -402,17 +487,18 @@ export default function LiveChatScreen() {
   const stopSpeaking = async () => {
     try {
       await audioService.stopSpeaking();
-      setConversationState('idle');
+      setStateAndRef('idle');
       showSubtitle('Mikrofona dokunun...');
     } catch (error) {
       console.error('Stop speaking error:', error);
-      setConversationState('idle');
+      setStateAndRef('idle');
     }
   };
 
   const handleOrbPress = () => {
     if (conversationState === 'listening') {
-      stopListening();
+      // Dinlemeyi bitir ve transkript et
+      finishListening();
     } else if (conversationState === 'speaking') {
       interruptAndListen();
     } else if (conversationState === 'idle') {
@@ -423,19 +509,51 @@ export default function LiveChatScreen() {
   const interruptAndListen = async () => {
     try {
       await audioService.stopSpeaking();
+      // Önce idle'a geç, sonra dinlemeye başla
+      setStateAndRef('idle');
       showSubtitle('Sizi dinliyorum...');
       setTimeout(() => {
-        if (isMountedRef.current) {
+        if (isMountedRef.current && conversationStateRef.current === 'idle') {
           startListening();
         }
       }, 300);
     } catch (error) {
       console.error('Interrupt error:', error);
-      setConversationState('idle');
+      setStateAndRef('idle');
     }
   };
 
   // ========== DURUM METNI ==========
+
+  const getTranscriptionErrorMessage = (errCode: TranscriptionErrorCode | null): string => {
+    switch (errCode) {
+      case 'PERMISSION_DENIED':
+        return '🔒 Mikrofon izni verilmemiş. Ayarlardan mikrofon iznini açın.';
+      case 'RECORD_FAILED':
+        return '⚠️ Kayıt başlatılamadı. Uygulamayı yeniden açıp deneyin.';
+      case 'TOO_SHORT':
+        return 'Çok kısa konuştunuz. Biraz daha uzun konuşun.';
+      case 'SILENT':
+        return '🔇 Mikrofon ses almıyor. Mikrofonu kontrol edin veya yakınında konuşun.';
+      case 'NO_FILE':
+      case 'FILE_TOO_SMALL':
+        return '⚠️ Ses kaydı oluşturulamadı. Başka bir uygulama mikrofonu kullanıyor olabilir.';
+      case 'NO_API_KEY':
+        return '⚠️ API key girilmemiş! Ayarlardan Gemini veya Groq API key ekleyin.';
+      case 'GEMINI_ERROR':
+        return '⚠️ Gemini API hatası. Key ve internet bağlantınızı kontrol edin.';
+      case 'GROQ_ERROR':
+        return '⚠️ Groq API hatası. Key ve internet bağlantınızı kontrol edin.';
+      case 'NO_SPEECH':
+        return 'Konuşma algılanamadı. Daha net ve yakından konuşmayı deneyin.';
+      case 'TIMEOUT':
+        return '⏱️ Bağlantı zaman aşımı. İnternet bağlantınızı kontrol edin.';
+      case 'SPEECH_ENGINE_ERROR':
+        return '⚠️ Konuşma motoru hatası. Uygulamayı yeniden başlatın veya Google uygulamasını güncelleyin.';
+      default:
+        return 'Ses algılanamadı. Tekrar deneyin.';
+    }
+  };
 
   const getStatusLabel = () => {
     switch (conversationState) {

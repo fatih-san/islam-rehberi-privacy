@@ -218,7 +218,73 @@ export const hadithDatabase: Hadith[] = [
   { id: 60, source: 'Buhari', narrator: 'Abdullah ibn Ömer (r.a.)', category: 'Ölüm',
     turkish: 'Akşama ulaştığında sabahı bekleme, sabaha ulaştığında akşamı bekleme. Sağlığından hastalığın için, hayatından ölümün için azık al.',
     keywords: ['ölüm', 'zaman', 'hazırlık', 'ahiret', 'sağlık'] },
+
+  // ══════════════════════════════════════
+  // İLİM VE HİKMET
+  // ══════════════════════════════════════
+  { id: 61, source: 'Tirmizi, İbn Mace', narrator: 'Enes bin Mâlik (r.a.)', category: 'İlim',
+    turkish: 'İlim öğrenmek her Müslüman üzerine farzdır.',
+    keywords: ['ilim', 'öğrenme', 'farz', 'bilgi', 'eğitim'] },
+  { id: 62, source: 'Tirmizi, Ebu Davud', narrator: 'Ebu Derda (r.a.)', category: 'İlim',
+    turkish: 'Kim ilim öğrenmek için bir yola girerse, Allah ona cennetin yolunu kolaylaştırır. Melekler ilim talibinden razı olarak onun için kanatlarını serer. Göklerde ve yerde olanlar, hatta sudaki balıklar bile alim için bağışlanma diler. Alimin abide üstünlüğü, dolunayın yıldızlara üstünlüğü gibidir. Alimler peygamberlerin varisleridir.',
+    keywords: ['ilim', 'alim', 'cennet', 'melek', 'varis', 'öğrenme'] },
+  { id: 63, source: 'İbn Mace', narrator: 'Ebu Hureyre (r.a.)', category: 'İlim',
+    turkish: 'Hz. Peygamber (s.a.v.) şöyle dua ederdi: "Allah\'ım! Fayda vermeyen ilimden, huşu duymayan kalpten, doymayan nefisten ve kabul olunmayan duadan sana sığınırım."',
+    keywords: ['ilim', 'fayda', 'huşu', 'kalp', 'dua', 'sığınma'] },
+
+  // ══════════════════════════════════════
+  // AHLAK VE MUÂŞERET
+  // ══════════════════════════════════════
+  { id: 64, source: 'Tirmizi', narrator: 'Ebu Derda (r.a.)', category: 'Ahlak',
+    turkish: 'Kıyamet günü müminin mizanında güzel ahlaktan daha ağır bir şey yoktur. Allah, çirkin sözlü ve kaba kişiyi sevmez.',
+    keywords: ['ahlak', 'güzel', 'mizan', 'kıyamet', 'ağır'] },
+  { id: 65, source: 'Tirmizi', narrator: 'Ebu Hureyre (r.a.)', category: 'Ahlak',
+    turkish: 'Müminlerin iman bakımından en olgunu, ahlakı en güzel olanıdır. En hayırlınız, kadınlarına karşı en iyi davrananıdır.',
+    keywords: ['iman', 'ahlak', 'kadın', 'eş', 'hayırlı'] },
+  { id: 66, source: 'Buhari, Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Ahlak',
+    turkish: 'Müslüman Müslümanın kardeşidir. Ona zulmetmez, onu (düşmanına) teslim etmez. Kim kardeşinin ihtiyacını giderirse, Allah da onun ihtiyacını giderir. Kim Müslümandan bir sıkıntıyı giderirse, Allah da kıyamet günü onun sıkıntılarından birini giderir. Kim bir Müslümanın ayıbını örterse, Allah da kıyamet günü onun ayıbını örter.',
+    keywords: ['kardeşlik', 'yardım', 'sıkıntı', 'örtme', 'müslüman'] },
+  { id: 67, source: 'Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Ahlak',
+    turkish: 'Birbirinizi kıskanmayın, birbirinize kin tutmayın, birbirinize sırt çevirmeyin. Ey Allah\'ın kulları, kardeş olun! Bir Müslümanın kardeşini üç günden fazla terk etmesi helal değildir.',
+    keywords: ['kıskançlık', 'kin', 'kardeşlik', 'küs', 'barış'] },
+
+  // ══════════════════════════════════════
+  // ANNE-BABA VE AİLE
+  // ══════════════════════════════════════
+  { id: 68, source: 'Buhari, Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Aile',
+    turkish: 'Bir adam Hz. Peygamber\'e geldi: "İnsanlardan güzel davranmama en layık olan kimdir?" Hz. Peygamber: "Annen." Adam: "Sonra kim?" Hz. Peygamber: "Annen." Adam: "Sonra kim?" Hz. Peygamber: "Annen." Adam: "Sonra kim?" Hz. Peygamber: "Baban."',
+    keywords: ['anne', 'baba', 'aile', 'hak', 'güzel davranış'] },
+  { id: 69, source: 'Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Aile',
+    turkish: 'Burnu yere sürtülsün! Burnu yere sürtülsün! Burnu yere sürtülsün! "Kimin ya Rasulallah?" dediler. Buyurdu ki: "Anne-babasına veya ikisinden birine yaşlılıklarında yetişip de cennete giremeyen kimsenin."',
+    keywords: ['anne', 'baba', 'yaşlılık', 'cennet', 'hizmet'] },
+
+  // ══════════════════════════════════════
+  // DUA VE ZİKİR
+  // ══════════════════════════════════════
+  { id: 70, source: 'Tirmizi', narrator: 'Numan bin Beşir (r.a.)', category: 'Dua',
+    turkish: 'Dua ibadetin ta kendisidir.',
+    keywords: ['dua', 'ibadet', 'Allah', 'istek'] },
+  { id: 71, source: 'Buhari, Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Dua',
+    turkish: 'Kulun Rabbine en yakın olduğu an secdededir. Secdede çokça dua edin.',
+    keywords: ['secde', 'dua', 'yakınlık', 'namaz', 'Rab'] },
+  { id: 72, source: 'Buhari, Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Zikir',
+    turkish: 'İki kelime vardır ki dilde hafif, mizanda ağır, Rahmana sevimlidir: Sübhanallahi ve bihamdihi, Sübhanallahil azim.',
+    keywords: ['zikir', 'tesbih', 'sübhanallah', 'mizan', 'dil'] },
+
+  // ══════════════════════════════════════
+  // KOMŞULUK VE TOPLUM
+  // ══════════════════════════════════════
+  { id: 73, source: 'Buhari, Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Toplum',
+    turkish: 'Allah\'a ve ahiret gününe iman eden kimse komşusuna eziyet etmesin. Allah\'a ve ahiret gününe iman eden kimse misafirine ikram etsin. Allah\'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun.',
+    keywords: ['komşu', 'misafir', 'hayır', 'susan', 'iman', 'eziyet'] },
+  { id: 74, source: 'Muslim', narrator: 'Ebu Hureyre (r.a.)', category: 'Toplum',
+    turkish: 'Yolda eziyet veren bir şeyi kaldırmak imandan bir şubedir.',
+    keywords: ['yol', 'eziyet', 'iman', 'şube', 'temizlik'] },
+  { id: 75, source: 'Buhari', narrator: 'Ebu Musa (r.a.)', category: 'Toplum',
+    turkish: 'İyi arkadaş ile kötü arkadaşın misali; misk taşıyan ile körük çeken gibidir. Misk taşıyan ya sana ikram eder veya sen ondan alırsın veya ondan güzel koku duyarsın. Körük üfleyen ise ya elbiseni yakar ya da ondan kötü koku duyarsın.',
+    keywords: ['arkadaş', 'dost', 'misk', 'körük', 'iyi', 'kötü'] },
 ];
+
 
 // Hadis arama fonksiyonu — kelime bazlı akıllı arama
 export function searchHadith(query: string): Hadith[] {

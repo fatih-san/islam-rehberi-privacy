@@ -2558,5 +2558,130 @@ Kehf Suresi 60-82'de Hz. Musa ile yolculuğu anlatılır. "Kullarımızdan bir k
 📌 "O, sizi yeryüzünün halifeleri kıldı" (En'âm 165)
 Çevre koruması dinen bir sorumluluktur.`
   },
+
+  // ═══ İSTİHARE NAMAZI ═══
+  {
+    id: 'istihare_namazi',
+    question: 'İstihare namazı nasıl kılınır?',
+    category: 'namaz',
+    keywords: ['istihare', 'karar', 'namaz', 'dua', 'rüya', 'hayırlı', 'danışma'],
+    answer: `İstihare Namazı — Hayırlısını Allah'tan İsteme:
+
+**İstihare nedir?**
+Önemli bir konuda (evlilik, iş, taşınma vb.) karar vermeden önce Allah'tan hayırlısını isteme ibadetidir.
+
+**Nasıl kılınır?**
+1️⃣ İki rekat nafile namaz kılınır
+   ▸ 1. rekatta Fatiha + Kâfirûn suresi
+   ▸ 2. rekatta Fatiha + İhlas suresi (tavsiye edilen)
+2️⃣ Selam verdikten sonra **İstihare duası** okunur:
+   "Allahümme innî estehîruke bi ilmike ve estakdiruke bi kudretike ve es'elüke min fadlike'l-azîm... Ey Allah'ım! İlminle senden hayırlısını isterim, kudretinle güç isterim, büyük lütfundan dilerim..."
+
+**Sonuç nasıl anlaşılır?**
+✅ Rüya şart değildir — asıl belirti işlerin kolaylaşması veya zorlaşmasıdır
+✅ Kalbin o işe yönelmesi veya soğuması da göstergedir
+✅ 7 gece arka arkaya kılınabilir
+
+📌 Hz. Peygamber: "Biriniz bir işe azmettiğinde iki rekat namaz kılsın ve istihare duasını okusun" (Buhari)`
+  },
+
+  // ═══ KURBAN İBADETİ ═══
+  {
+    id: 'kurban_ibadeti',
+    question: 'Kurban ibadeti nasıl yapılır? Kimlere vaciptir?',
+    category: 'ibadet',
+    keywords: ['kurban', 'bayram', 'kesim', 'koyun', 'sığır', 'vacip', 'et'],
+    answer: `Kurban İbadeti:
+
+**Kime vaciptir? (Hanefi)**
+Akıllı, baliğ, mukim (seferi olmayan) ve nisab miktarı mala sahip Müslümanlara.
+
+**Ne zaman kesilir?**
+Zilhicce ayının 10-12. günleri (Kurban Bayramı). Bayram namazından sonra, 12. gün akşamına kadar.
+
+**Hangi hayvanlar kurban edilir?**
+🐑 Koyun/Keçi: 1 yaşını doldurmuş (1 kişi)
+🐄 Sığır/Manda: 2 yaşını doldurmuş (7 kişiye kadar ortak)
+🐫 Deve: 5 yaşını doldurmuş (7 kişiye kadar ortak)
+
+**Kesim kuralları:**
+✅ Besmele çekilir (zorunlu)
+✅ Kıbleye döndürülür
+✅ Keskin bıçakla boğazlanır
+✅ Can çıkmadan yüzülmez
+
+**Et taksimi (müstehap):**
+• 1/3 fakirlere
+• 1/3 akraba ve komşulara
+• 1/3 aileye
+
+📌 "Onların ne etleri ne kanları Allah'a ulaşır; O'na ulaşan sizin takvanızdır." (Hac 37)`
+  },
+
+  // ═══ GUSÜL ABDESTİ ═══
+  {
+    id: 'gusul_abdesti',
+    question: 'Gusül abdesti nasıl alınır?',
+    category: 'temizlik',
+    keywords: ['gusül', 'boy', 'abdest', 'cünüp', 'yıkanma', 'farz'],
+    answer: `Gusül (Boy) Abdesti:
+
+**Ne zaman farz olur?**
+• Cünüplük halinde (cinsel ilişki, rüyada ihtilam)
+• Kadınlarda hayız (adet) ve nifas (lohusalık) sonunda
+• Müslüman olduğunda (tercihen)
+
+**Guslün farzları (3 tanedir):**
+1️⃣ Ağza su vermek (mazmaza)
+2️⃣ Burna su vermek (istinşak)
+3️⃣ Tüm vücudu yıkamak (kuru yer kalmamalı)
+
+**Sünnet üzere gusül:**
+1. Elleri yıka
+2. Avret yerini yıka
+3. Normal abdest al
+4. Baştan 3 kez su dök
+5. Sağ omuzdan 3 kez su dök
+6. Sol omuzdan 3 kez su dök
+7. Tüm vücudu ovala, kuru yer bırakma
+
+**Dikkat edilecekler:**
+⚠️ Saç dipleri, kulak içleri, göbek çukuru, koltuk altları, parmak araları iyice yıkanmalı
+⚠️ Diş teli, protez varsa altı da yıkanmalı
+⚠️ Oje veya su geçirmeyen madde varsa çıkarılmalı
+
+📌 Guslün farzları yerine geldiğinde gusül geçerlidir; sünnetleri olmasa da olur.`
+  },
+
+  // ═══ SADAKA-İ CARİYE ═══
+  {
+    id: 'sadaka_cariye',
+    question: 'Sadaka-i cariye nedir?',
+    category: 'ibadet',
+    keywords: ['sadaka', 'cariye', 'devam', 'sevap', 'ölüm', 'hayır'],
+    answer: `Sadaka-i Cariye — Sevabı Devam Eden Hayır:
+
+**Hadis:** Hz. Peygamber ﷺ buyurdu:
+"İnsan ölünce üç şey dışında ameli kesilir: Sadaka-i cariye, faydalı ilim, kendisine dua eden hayırlı evlat." (Müslim)
+
+**Sadaka-i cariye örnekleri:**
+🕌 Cami, mescit yaptırmak
+🚰 Çeşme, su kuyusu açtırmak
+📚 İlim öğretmek, kitap yazdırmak/dağıtmak
+🏥 Hastane, okul yaptırmak
+🌳 Ağaç dikmek
+🛣 Yol, köprü yaptırmak
+📖 Kur'an dağıtmak
+💡 Faydalı bir proje/kurum kurmak
+
+**Neden önemli?**
+✅ Ölümden sonra da sevap kazandırır
+✅ İnsanlara fayda verdikçe sevabı devam eder
+✅ Vefat eden yakınlar adına da yapılabilir
+
+📌 "Bir Müslüman bir ağaç diker de ondan insan, hayvan veya kuş yerse, bu kıyamet gününe kadar onun için sadaka olur." (Buhari)
+
+Küçük bir hayır bile sadaka-i cariye olabilir — bir faydalı bilgi paylaşmak, bir kişiye Kur'an öğretmek gibi.`
+  },
 ];
 

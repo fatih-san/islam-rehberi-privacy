@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #FAFAFA;
+  display: flex; flex-direction: column;
+}
+.statusbar {
+  background: #0A472A; padding: 18px 32px 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white; font-size: 26px; font-weight: 600; flex-shrink: 0;
+}
+.header {
+  background: linear-gradient(to right, #0A472A, #0A7B4C);
+  padding: 22px 36px; display: flex; align-items: center; gap: 22px; flex-shrink: 0;
+}
+.back-btn {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); display: flex; align-items: center;
+  justify-content: center; font-size: 36px; color: white; flex-shrink: 0;
+}
+.hdr-title { flex: 1; }
+.hdr-name { font-size: 40px; font-weight: 800; color: white; }
+.hdr-sub { font-size: 26px; color: rgba(255,255,255,0.72); margin-top: 4px; }
+.hdr-logo {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); overflow: hidden; flex-shrink: 0;
+}
+.hdr-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* chat area */
+.chat {
+  flex: 1; padding: 28px 32px; display: flex;
+  flex-direction: column; gap: 24px; overflow: hidden;
+}
+/* Yapay zeka asistan bilgi banner */
+.ai-info {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  border-radius: 28px; padding: 36px 36px;
+  display: flex; align-items: center; gap: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 24px rgba(10,123,76,0.3);
+}
+.ai-info-logo {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); overflow: hidden; flex-shrink: 0;
+}
+.ai-info-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.ai-info-text { flex: 1; }
+.ai-info-name { font-size: 36px; font-weight: 800; color: white; }
+.ai-info-desc { font-size: 25px; color: rgba(255,255,255,0.82); margin-top: 6px; line-height: 1.4; }
+/* Mesaj baloncukları */
+.msg { display: flex; flex-direction: column; max-width: 82%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.ai { align-self: flex-start; align-items: flex-start; }
+.bubble {
+  padding: 28px 36px; border-radius: 36px;
+  font-size: 30px; line-height: 1.55;
+}
+.msg.user .bubble {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  color: white; border-bottom-right-radius: 8px;
+}
+.msg.ai .bubble {
+  background: white; color: #333;
+  border: 2px solid rgba(10,123,76,0.12);
+  border-bottom-left-radius: 8px;
+  box-shadow: 0 4px 18px rgba(10,123,76,0.08);
+}
+.msg .who { font-size: 23px; color: #888; margin-bottom: 8px; font-weight: 600; }
+.msg.ai .who { color: #0A7B4C; }
+.ai-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin-bottom: 8px;
+}
+/* Input area */
+.input-wrap {
+  background: white; border-top: 2px solid rgba(10,123,76,0.1);
+  padding: 28px 32px 20px; display: flex; gap: 20px; align-items: center; flex-shrink: 0;
+}
+.input-box {
+  flex: 1; background: #F5F5F5; border: 2px solid rgba(10,123,76,0.15);
+  border-radius: 50px; padding: 24px 36px;
+  font-size: 30px; color: #999;
+}
+.send-btn {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  display: flex; align-items: center;
+  justify-content: center; font-size: 42px; flex-shrink: 0;
+}
+.home { height: 56px; display: flex; align-items: center; justify-content: center; background: white; flex-shrink: 0; }
+.home-bar { width: 160px; height: 10px; background: #CCC; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <div class="statusbar">
+    <span>9:41</span>
+    <span>&#128246; &#128267; &#128267;</span>
+  </div>
+
+  <div class="header">
+    <div class="back-btn">&#8592;</div>
+    <div class="hdr-title">
+      <div class="hdr-name">AI İslami Sohbet</div>
+      <div class="hdr-sub">Yapay Zeka Asistanı</div>
+    </div>
+    <div class="hdr-logo">
+      <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png"/>
+    </div>
+  </div>
+
+  <div class="chat">
+    <!-- AI bilgi banner -->
+    <div class="ai-info">
+      <div class="ai-info-logo">
+        <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png"/>
+      </div>
+      <div class="ai-info-text">
+        <div class="ai-info-name">İslam Rehberi AI</div>
+        <div class="ai-info-desc">Kuran, Hadis, Fıkıh ve daha fazlası hakkında sorularınızı cevaplayabilirim.</div>
+      </div>
+    </div>
+
+    <!-- Kullanıcı mesajı 1 -->
+    <div class="msg user">
+      <div class="who">Ben</div>
+      <div class="bubble">Namaz kaç vakittir ve farz mı?</div>
+    </div>
+
+    <!-- AI cevabı 1 -->
+    <div class="msg ai">
+      <div class="ai-avatar">🤖</div>
+      <div class="who">İslam Rehberi AI</div>
+      <div class="bubble">Namaz günde beş vakit olup İslam'ın şartlarından biridir. Sabah, öğle, ikindi, akşam ve yatsı olmak üzere beş vakittir. Hicretin ikinci yılında farz kılınmıştır. 🕌</div>
+    </div>
+
+    <!-- Kullanıcı mesajı 2 -->
+    <div class="msg user">
+      <div class="who">Ben</div>
+      <div class="bubble">Kuran'da namazla ilgili ayet var mı?</div>
+    </div>
+
+    <!-- AI cevabı 2 -->
+    <div class="msg ai">
+      <div class="ai-avatar">🤖</div>
+      <div class="who">İslam Rehberi AI</div>
+      <div class="bubble">Evet, pek çok ayet bulunmaktadır. En meşhuru Bakara 238: "Namazlara ve orta namaza devam edin; Allah'a gönülden boyun eğerek namaza durun." 📖</div>
+    </div>
+  </div>
+
+  <!-- Input alanı -->
+  <div class="input-wrap">
+    <div class="input-box">Sorunuzu yazın...</div>
+    <div class="send-btn">&#10148;</div>
+  </div>
+
+  <div class="home"><div class="home-bar"></div></div>
+</body>
+</html>

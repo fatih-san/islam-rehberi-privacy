@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #FAFAFA;
+  display: flex; flex-direction: column;
+}
+/* STATUS BAR */
+.statusbar {
+  background: #0A472A;
+  padding: 18px 32px 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white; font-size: 26px; font-weight: 600;
+  flex-shrink: 0;
+}
+/* HEADER */
+.header {
+  background: linear-gradient(to right, #0A472A, #0A7B4C);
+  padding: 22px 36px 22px;
+  display: flex; align-items: center; gap: 22px;
+  flex-shrink: 0;
+}
+.hdr-logo {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); overflow: hidden; flex-shrink: 0;
+}
+.hdr-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.hdr-title { flex: 1; }
+.hdr-name { font-size: 40px; font-weight: 800; color: white; }
+.hdr-sub { font-size: 26px; color: rgba(255,255,255,0.72); margin-top: 4px; }
+.hdr-gear {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; color: white; flex-shrink: 0;
+}
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  padding: 20px 36px;
+  font-size: 28px; color: rgba(255,255,255,0.92); text-align: center;
+  flex-shrink: 0;
+}
+/* CONTENT */
+.content {
+  flex: 1; padding: 44px 44px 44px;
+  display: flex; flex-direction: column; gap: 36px; overflow: hidden;
+}
+/* Hicri takvim */
+.cal-card {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  border-radius: 32px; padding: 54px 52px;
+  color: white; flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(10,123,76,0.35);
+}
+.cal-moon { font-size: 64px; margin-bottom: 14px; display: block; }
+.cal-date { font-size: 68px; font-weight: 800; line-height: 1; }
+.cal-row { display: flex; justify-content: space-between; margin-top: 20px; }
+.cal-lbl, .cal-greg { font-size: 32px; color: rgba(255,255,255,0.8); }
+/* Grid */
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex-shrink: 0;
+}
+.fcard {
+  background: white; border: 2px solid rgba(10,123,76,0.12);
+  border-radius: 32px; padding: 46px 32px 42px;
+  box-shadow: 0 4px 20px rgba(10,123,76,0.08);
+}
+.fcard .fi { font-size: 76px; margin-bottom: 22px; display: block; }
+.fcard .fn { font-size: 36px; font-weight: 700; color: #0A7B4C; }
+.fcard .fd { font-size: 27px; color: #999; margin-top: 10px; }
+/* CTA */
+.cta {
+  background: linear-gradient(to right, #0A7B4C, #10A85F);
+  border-radius: 70px; padding: 52px;
+  text-align: center; font-size: 42px; font-weight: 700; color: white;
+  box-shadow: 0 8px 32px rgba(10,123,76,0.35); flex-shrink: 0;
+}
+/* Home indicator */
+.home {
+  height: 56px; display: flex; align-items: center; justify-content: center;
+  background: #FAFAFA; flex-shrink: 0;
+}
+.home-bar { width: 160px; height: 10px; background: #CCC; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <!-- Status bar -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <span>&#128246; &#128267; &#128267;</span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="hdr-logo">
+      <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png"/>
+    </div>
+    <div class="hdr-title">
+      <div class="hdr-name">İslam Rehberi AI</div>
+      <div class="hdr-sub">Yapay Zeka Destekli</div>
+    </div>
+    <div class="hdr-gear">&#9881;</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    Kuran, Hadis ve İslam fıkhında yapay zeka desteği alın
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Hicri Takvim -->
+    <div class="cal-card">
+      <span class="cal-moon">🌙</span>
+      <div class="cal-date">10 Şevval 1447</div>
+      <div class="cal-row">
+        <span class="cal-lbl">Hicri Takvim</span>
+        <span class="cal-greg">Nisan 2026</span>
+      </div>
+    </div>
+
+    <!-- Özellik Kartları -->
+    <div class="grid">
+      <div class="fcard">
+        <span class="fi">📖</span>
+        <div class="fn">Kuran-ı Kerim</div>
+        <div class="fd">Türkçe meal ile</div>
+      </div>
+      <div class="fcard">
+        <span class="fi">📚</span>
+        <div class="fn">Hadis Külliyatı</div>
+        <div class="fd">Buhari, Müslim...</div>
+      </div>
+      <div class="fcard">
+        <span class="fi">🕌</span>
+        <div class="fn">Namaz Vakitleri</div>
+        <div class="fd">Günlük takvim</div>
+      </div>
+      <div class="fcard">
+        <span class="fi">🧭</span>
+        <div class="fn">Kıble Pusulası</div>
+        <div class="fd">Kıble yönü</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">💬 Hemen Başlayın</div>
+  </div>
+
+  <div class="home"><div class="home-bar"></div></div>
+</body>
+</html>

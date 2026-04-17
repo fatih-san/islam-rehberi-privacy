@@ -6,12 +6,18 @@
 import { duaDatabase } from '../data/duaData';
 import { encyclopediaDatabase } from '../data/encyclopediaData';
 import { fiqhDatabase } from '../data/fiqhData';
+import { fiqhEkDatabase } from '../data/fiqhEkData';
 import { getAllHadithBooksAsync, getHadithBook } from '../data/hadith/hadithMeta';
+import { islamDusunceDatabase } from '../data/islamDusunceData';
 import { islamicKnowledgeBase } from '../data/islamicKnowledge';
+import { kelamDatabase } from '../data/kelamData';
 import '../data/quran/quranIndex';
 import { getSurah, surahMeta } from '../data/quran/quranMeta';
 import { sahabeDatabase } from '../data/sahabeData';
 import { siyerDatabase } from '../data/siyerData';
+import { siyerEkDatabase } from '../data/siyerEkData';
+import { tasavvufDatabase } from '../data/tasavvufData';
+import { tefsirDatabase } from '../data/tefsirData';
 import { qaEntries } from './qaCache';
 
 // ═══ TÜRKÇE DOĞAL DİL İŞLEME ═══
@@ -152,7 +158,7 @@ class BM25Index<T> {
 export interface SearchResult {
   id: string;
   score: number;
-  type: 'hadith' | 'quran' | 'encyclopedia' | 'knowledge' | 'qaCache' | 'fiqh' | 'dua' | 'siyer' | 'sahabe';
+  type: 'hadith' | 'quran' | 'encyclopedia' | 'knowledge' | 'qaCache' | 'fiqh' | 'dua' | 'siyer' | 'sahabe' | 'tefsir' | 'kelam' | 'tasavvuf' | 'islamDusunce' | 'siyerEk' | 'fiqhEk';
   title: string;
   content: string;
   source: string;
@@ -170,6 +176,12 @@ interface FiqhMeta { title: string; category: string; subcategory: string; rulin
 interface DuaMeta { title: string; category: string; transliteration: string; source?: string }
 interface SiyerMeta { title: string; year: string; category: string }
 interface SahabeMeta { name: string; title: string; category: string }
+interface TefsirMeta { title: string; source: string; category: string }
+interface KelamMeta { title: string; source: string; category: string }
+interface TasavvufMeta { title: string; source: string; category: string }
+interface IslamDusunceMeta { title: string; source: string; category: string }
+interface SiyerEkMeta { title: string; source: string; category: string }
+interface FiqhEkMeta { title: string; source: string; category: string }
 
 class SmartSearchEngine {
   private hadithIdx = new BM25Index<HadithMeta>();
@@ -181,6 +193,12 @@ class SmartSearchEngine {
   private duaIdx = new BM25Index<DuaMeta>();
   private siyerIdx = new BM25Index<SiyerMeta>();
   private sahabeIdx = new BM25Index<SahabeMeta>();
+  private tefsirIdx = new BM25Index<TefsirMeta>();
+  private kelamIdx = new BM25Index<KelamMeta>();
+  private tasavvufIdx = new BM25Index<TasavvufMeta>();
+  private islamDusunceIdx = new BM25Index<IslamDusunceMeta>();
+  private siyerEkIdx = new BM25Index<SiyerEkMeta>();
+  private fiqhEkIdx = new BM25Index<FiqhEkMeta>();
 
   private _initialized = false;
   private _hadithBuilt = false;
@@ -198,6 +216,12 @@ class SmartSearchEngine {
     this.buildDuaIndex();
     this.buildSiyerIndex();
     this.buildSahabeIndex();
+    this.buildTefsirIndex();
+    this.buildKelamIndex();
+    this.buildTasavvufIndex();
+    this.buildIslamDusunceIndex();
+    this.buildSiyerEkIndex();
+    this.buildFiqhEkIndex();
 
     this._initialized = true;
 
@@ -325,6 +349,66 @@ class SmartSearchEngine {
     }
   }
 
+  private buildTefsirIndex(): void {
+    for (const entry of tefsirDatabase) {
+      this.tefsirIdx.add(
+        `tefsir_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
+  private buildKelamIndex(): void {
+    for (const entry of kelamDatabase) {
+      this.kelamIdx.add(
+        `kelam_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
+  private buildTasavvufIndex(): void {
+    for (const entry of tasavvufDatabase) {
+      this.tasavvufIdx.add(
+        `tasavvuf_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
+  private buildIslamDusunceIndex(): void {
+    for (const entry of islamDusunceDatabase) {
+      this.islamDusunceIdx.add(
+        `dusunce_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
+  private buildSiyerEkIndex(): void {
+    for (const entry of siyerEkDatabase) {
+      this.siyerEkIdx.add(
+        `siyerek_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
+  private buildFiqhEkIndex(): void {
+    for (const entry of fiqhEkDatabase) {
+      this.fiqhEkIdx.add(
+        `fiqhek_${entry.id}`,
+        `${entry.title} ${entry.source} ${entry.category} ${entry.content} ${entry.keywords.join(' ')}`,
+        { title: entry.title, source: entry.source, category: entry.category }
+      );
+    }
+  }
+
   // ═══ ANA ARAMA FONKSİYONLARI ═══
 
   searchQACache(query: string, limit = 3): SearchResult[] {
@@ -443,6 +527,78 @@ class SmartSearchEngine {
     }));
   }
 
+  searchTefsir(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.tefsirIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'tefsir' as const,
+      title: r.meta.title,
+      content: this.getTefsirContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
+  searchKelam(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.kelamIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'kelam' as const,
+      title: r.meta.title,
+      content: this.getKelamContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
+  searchTasavvuf(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.tasavvufIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'tasavvuf' as const,
+      title: r.meta.title,
+      content: this.getTasavvufContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
+  searchIslamDusunce(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.islamDusunceIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'islamDusunce' as const,
+      title: r.meta.title,
+      content: this.getIslamDusunceContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
+  searchSiyerEk(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.siyerEkIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'siyerEk' as const,
+      title: r.meta.title,
+      content: this.getSiyerEkContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
+  searchFiqhEk(query: string, limit = 5): SearchResult[] {
+    if (!this._initialized) this.initialize();
+    return this.fiqhEkIdx.search(query, limit).map(r => ({
+      id: r.id,
+      score: r.score,
+      type: 'fiqhEk' as const,
+      title: r.meta.title,
+      content: this.getFiqhEkContent(r.id),
+      source: r.meta.source,
+    }));
+  }
+
   async searchAll(query: string, limit = 10): Promise<SearchResult[]> {
     if (!this._initialized) this.initialize();
     await this.ensureHadith();
@@ -458,12 +614,18 @@ class SmartSearchEngine {
       ...this.searchDua(query, 3),
       ...this.searchSiyer(query, 2),
       ...this.searchSahabe(query, 2),
+      ...this.searchTefsir(query, 3),
+      ...this.searchKelam(query, 2),
+      ...this.searchTasavvuf(query, 2),
+      ...this.searchIslamDusunce(query, 2),
+      ...this.searchSiyerEk(query, 2),
+      ...this.searchFiqhEk(query, 2),
       ...hadithResults,
       ...this.searchQuran(query, 3),
     ];
 
     // Tip öncelik ağırlığı
-    const typeBoost: Record<string, number> = { qaCache: 1.5, knowledge: 1.3, fiqh: 1.3, dua: 1.25, encyclopedia: 1.2, siyer: 1.15, sahabe: 1.15, hadith: 1.0, quran: 1.1 };
+    const typeBoost: Record<string, number> = { qaCache: 1.5, knowledge: 1.3, fiqh: 1.3, fiqhEk: 1.30, tefsir: 1.28, kelam: 1.25, dua: 1.25, tasavvuf: 1.22, islamDusunce: 1.20, encyclopedia: 1.2, siyerEk: 1.18, siyer: 1.15, sahabe: 1.15, hadith: 1.0, quran: 1.1 };
     for (const r of all) r.score *= (typeBoost[r.type] || 1);
 
     all.sort((a, b) => b.score - a.score);
@@ -540,6 +702,42 @@ class SmartSearchEngine {
     let text = `**${entry.name}** — ${entry.title}\n${entry.biography}`;
     if (entry.achievements.length > 0) text += `\n\n🏆 Başlıca Özellikleri:\n${entry.achievements.map(a => `• ${a}`).join('\n')}`;
     return text;
+  }
+
+  private getTefsirContent(id: string): string {
+    const numId = parseInt(id.replace('tefsir_', ''), 10);
+    const entry = tefsirDatabase.find(e => e.id === numId);
+    return entry?.content || '';
+  }
+
+  private getKelamContent(id: string): string {
+    const numId = parseInt(id.replace('kelam_', ''), 10);
+    const entry = kelamDatabase.find(e => e.id === numId);
+    return entry?.content || '';
+  }
+
+  private getTasavvufContent(id: string): string {
+    const numId = parseInt(id.replace('tasavvuf_', ''), 10);
+    const entry = tasavvufDatabase.find(e => e.id === numId);
+    return entry?.content || '';
+  }
+
+  private getIslamDusunceContent(id: string): string {
+    const numId = parseInt(id.replace('dusunce_', ''), 10);
+    const entry = islamDusunceDatabase.find(e => e.id === numId);
+    return entry?.content || '';
+  }
+
+  private getSiyerEkContent(id: string): string {
+    const numId = parseInt(id.replace('siyerek_', ''), 10);
+    const entry = siyerEkDatabase.find(e => e.id === numId);
+    return entry?.content || '';
+  }
+
+  private getFiqhEkContent(id: string): string {
+    const numId = parseInt(id.replace('fiqhek_', ''), 10);
+    const entry = fiqhEkDatabase.find(e => e.id === numId);
+    return entry?.content || '';
   }
 }
 

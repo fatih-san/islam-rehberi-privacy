@@ -1,16 +1,25 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Dimensions, Image, Platform, ScrollView, StatusBar, StyleSheet, TouchableOpacity } from 'react-native';
+import { Dimensions, Image, Platform, ScrollView, Share, StatusBar, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Animated, { FadeIn, FadeInUp, SlideInDown } from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { getDailyDua, getDailyHadith, getDailyInfo, getDailyVerse, getHijriDate } from '@/data/widgetData';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width, height } = Dimensions.get('window');
 
 export default function HomeScreen() {
+  const now = useMemo(() => new Date(), []);
+  const hijri = useMemo(() => getHijriDate(now), [now]);
+  const dailyVerse = useMemo(() => getDailyVerse(now), [now]);
+  const dailyHadith = useMemo(() => getDailyHadith(now), [now]);
+  const dailyDua = useMemo(() => getDailyDua(now), [now]);
+  const dailyInfo = useMemo(() => getDailyInfo(now), [now]);
+
   const handleStartChat = () => {
     router.push('/text-chat');
   };
@@ -29,9 +38,18 @@ export default function HomeScreen() {
       case 'prayer':
         router.push('/prayer-times');
         break;
+      case 'qibla':
+        router.push('/qibla-compass' as any);
+        break;
       default:
         router.push('/text-chat');
     }
+  };
+
+  const shareContent = async (title: string, text: string) => {
+    try {
+      await Share.share({ message: `${title}\n\n${text}\n\n— İslam Rehberi AI` });
+    } catch { /* ignore */ }
   };
 
   return (
@@ -98,31 +116,22 @@ export default function HomeScreen() {
       <ThemedView style={styles.contentSection}>
         {/* Features Grid */}
         <Animated.View entering={SlideInDown.delay(1200)} style={styles.featuresGrid}>
+          {/* Hicri Takvim Gösterge Butonu */}
           <TouchableOpacity 
             style={[styles.featureCard, styles.primaryFeature]}
-            onPress={() => handleFeaturePress('chat')}
+            onPress={() => {}}
+            activeOpacity={1}
           >
             <LinearGradient
               colors={['#0A7B4C', '#10A85F']}
               style={styles.featureGradient}
             >
-              <Ionicons name="chatbubbles" size={32} color="white" />
-              <ThemedText style={styles.featureTitleWhite}>Akıllı Sohbet</ThemedText>
+              <ThemedText style={{ fontSize: 32 }}>{hijri.moonPhase}</ThemedText>
+              <ThemedText style={styles.featureTitleWhite}>{hijri.day} {hijri.month} {hijri.year}</ThemedText>
               <ThemedText style={styles.featureDescWhite}>
-                7/24 İslami rehberlik alın
+                Hicri Takvim
               </ThemedText>
             </LinearGradient>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={styles.featureCard}
-            onPress={() => handleFeaturePress('voice')}
-          >
-            <Ionicons name="mic" size={28} color="#0A7B4C" />
-            <ThemedText style={styles.featureTitle}>Sesli İletişim</ThemedText>
-            <ThemedText style={styles.featureDesc}>
-              Konuşarak soru sorun
-            </ThemedText>
           </TouchableOpacity>
 
           <TouchableOpacity 
@@ -146,10 +155,127 @@ export default function HomeScreen() {
               Günlük ibadet takvimi
             </ThemedText>
           </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.featureCard}
+            onPress={() => handleFeaturePress('qibla')}
+          >
+            <Ionicons name="compass" size={28} color="#0A7B4C" />
+            <ThemedText style={styles.featureTitle}>Kıble Pusulası</ThemedText>
+            <ThemedText style={styles.featureDesc}>
+              Kıble yönünü bulun
+            </ThemedText>
+          </TouchableOpacity>
+        </Animated.View>
+
+        {/* Hemen Başlayın Sohbet Butonu */}
+        <Animated.View entering={FadeIn.delay(1200)} style={styles.widgetSection}>
+          <TouchableOpacity onPress={handleStartChat}>
+            <LinearGradient
+              colors={['#0A7B4C', '#10A85F']}
+              style={styles.hijriGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <View style={styles.hijriContent}>
+                <Ionicons name="chatbubbles" size={36} color="white" />
+                <ThemedText style={styles.hijriDate}>Hemen Başlayın</ThemedText>
+                <ThemedText style={styles.hijriSub}>7/24 İslami Rehberlik Alın</ThemedText>
+              </View>
+            </LinearGradient>
+          </TouchableOpacity>
+        </Animated.View>
+
+        {/* Daily Verse Widget */}
+        <Animated.View entering={FadeIn.delay(1300)} style={styles.widgetSection}>
+          <View style={styles.widgetCard}>
+            <View style={styles.widgetHeader}>
+              <View style={[styles.widgetIconCircle, { backgroundColor: 'rgba(10,123,76,0.1)' }]}>
+                <Ionicons name="book" size={20} color="#0A7B4C" />
+              </View>
+              <View style={styles.widgetHeaderText}>
+                <ThemedText style={styles.widgetTitle}>Vaktin Ayeti</ThemedText>
+                <ThemedText style={styles.widgetSource}>{dailyVerse.surah}</ThemedText>
+              </View>
+              <TouchableOpacity 
+                style={styles.shareBtn}
+                onPress={() => shareContent('Vaktin Ayeti — ' + dailyVerse.surah, dailyVerse.text)}
+              >
+                <Ionicons name="share-social-outline" size={20} color="#0A7B4C" />
+              </TouchableOpacity>
+            </View>
+            <ThemedText style={styles.widgetText}>{dailyVerse.text}</ThemedText>
+          </View>
+        </Animated.View>
+
+        {/* Daily Hadith Widget */}
+        <Animated.View entering={FadeIn.delay(1400)} style={styles.widgetSection}>
+          <View style={styles.widgetCard}>
+            <View style={styles.widgetHeader}>
+              <View style={[styles.widgetIconCircle, { backgroundColor: 'rgba(178,134,40,0.1)' }]}>
+                <Ionicons name="document-text" size={20} color="#B28628" />
+              </View>
+              <View style={styles.widgetHeaderText}>
+                <ThemedText style={styles.widgetTitle}>Vaktin Hadisi</ThemedText>
+                <ThemedText style={styles.widgetSource}>{dailyHadith.source}</ThemedText>
+              </View>
+              <TouchableOpacity 
+                style={styles.shareBtn}
+                onPress={() => shareContent('Vaktin Hadisi — ' + dailyHadith.source, dailyHadith.text)}
+              >
+                <Ionicons name="share-social-outline" size={20} color="#B28628" />
+              </TouchableOpacity>
+            </View>
+            <ThemedText style={styles.widgetText}>{dailyHadith.text}</ThemedText>
+          </View>
+        </Animated.View>
+
+        {/* Daily Dua Widget */}
+        <Animated.View entering={FadeIn.delay(1500)} style={styles.widgetSection}>
+          <View style={styles.widgetCard}>
+            <View style={styles.widgetHeader}>
+              <View style={[styles.widgetIconCircle, { backgroundColor: 'rgba(100,60,180,0.1)' }]}>
+                <Ionicons name="hand-left" size={20} color="#643CB4" />
+              </View>
+              <View style={styles.widgetHeaderText}>
+                <ThemedText style={styles.widgetTitle}>Bir Dua</ThemedText>
+                <ThemedText style={styles.widgetSource}>{dailyDua.source}</ThemedText>
+              </View>
+              <TouchableOpacity 
+                style={styles.shareBtn}
+                onPress={() => shareContent('Günün Duası — ' + dailyDua.source, dailyDua.text)}
+              >
+                <Ionicons name="share-social-outline" size={20} color="#643CB4" />
+              </TouchableOpacity>
+            </View>
+            <ThemedText style={styles.widgetText}>{dailyDua.text}</ThemedText>
+          </View>
+        </Animated.View>
+
+        {/* Daily Info Widget */}
+        <Animated.View entering={FadeIn.delay(1600)} style={styles.widgetSection}>
+          <View style={styles.widgetCard}>
+            <View style={styles.widgetHeader}>
+              <View style={[styles.widgetIconCircle, { backgroundColor: 'rgba(0,120,200,0.1)' }]}>
+                <Ionicons name="information-circle" size={20} color="#0078C8" />
+              </View>
+              <View style={styles.widgetHeaderText}>
+                <ThemedText style={styles.widgetTitle}>Biliyor muydunuz?</ThemedText>
+                <ThemedText style={styles.widgetSource}>{dailyInfo.title}</ThemedText>
+              </View>
+              <TouchableOpacity 
+                style={styles.shareBtn}
+                onPress={() => shareContent(dailyInfo.title, dailyInfo.text)}
+              >
+                <Ionicons name="share-social-outline" size={20} color="#0078C8" />
+              </TouchableOpacity>
+            </View>
+            <ThemedText style={styles.widgetText}>{dailyInfo.text}</ThemedText>
+          </View>
         </Animated.View>
 
         {/* Start Button */}
-        <Animated.View entering={FadeIn.delay(1400)} style={styles.actionSection}>
+        <Animated.View entering={FadeIn.delay(1700)} style={styles.actionSection}>
           <TouchableOpacity 
             style={styles.startButton}
             onPress={handleStartChat}
@@ -377,5 +503,101 @@ const styles = StyleSheet.create({
     color: '#999',
     textAlign: 'center',
     fontWeight: '500',
+  },
+  widgetSection: {
+    paddingHorizontal: 20,
+    marginBottom: 16,
+  },
+  hijriCard: {
+    borderRadius: 16,
+    overflow: 'hidden',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#0A7B4C',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 6,
+      },
+    }),
+  },
+  hijriGradient: {
+    paddingVertical: 20,
+    paddingHorizontal: 24,
+    alignItems: 'center',
+  },
+  hijriContent: {
+    alignItems: 'center',
+  },
+  hijriMoon: {
+    fontSize: 36,
+    marginBottom: 8,
+  },
+  hijriDate: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  hijriSub: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.8)',
+    fontWeight: '500',
+  },
+  widgetCard: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 16,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.04)',
+  },
+  widgetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  widgetIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  widgetHeaderText: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  widgetTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  widgetSource: {
+    fontSize: 12,
+    color: '#888',
+    marginTop: 2,
+  },
+  shareBtn: {
+    padding: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(0,0,0,0.03)',
+  },
+  widgetText: {
+    fontSize: 14,
+    color: '#444',
+    lineHeight: 22,
   },
 });

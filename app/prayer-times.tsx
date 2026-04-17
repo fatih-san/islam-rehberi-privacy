@@ -9,6 +9,7 @@ import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
+import { updatePrayerCity } from '@/services/prayerNotification';
 
 // Basit namaz vakti hesaplama (yaklaşık)
 // Gerçek projede Diyanet API veya aladhan.com API kullanılabilir
@@ -77,7 +78,7 @@ function calculatePrayerTimes(date: Date, latitude: number, longitude: number) {
 }
 
 function getNextPrayer(times: Record<string, string>, now: Date) {
-  const currentTime = now.getHours() * 60 + now.getMinutes();
+  const currentSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
   const prayers = [
     { key: 'fajr', name: 'İmsak' },
     { key: 'sunrise', name: 'Güneş' },
@@ -89,19 +90,39 @@ function getNextPrayer(times: Record<string, string>, now: Date) {
 
   for (const p of prayers) {
     const [h, m] = times[p.key].split(':').map(Number);
-    if (h * 60 + m > currentTime) {
-      const diff = (h * 60 + m) - currentTime;
-      const diffH = Math.floor(diff / 60);
-      const diffM = diff % 60;
+    const prayerSeconds = h * 3600 + m * 60;
+    if (prayerSeconds > currentSeconds) {
+      const diff = prayerSeconds - currentSeconds;
+      const diffH = Math.floor(diff / 3600);
+      const diffM = Math.floor((diff % 3600) / 60);
+      const diffS = diff % 60;
+      const remaining = diffH > 0
+        ? `${diffH} saat ${diffM} dk ${diffS} sn`
+        : diffM > 0
+          ? `${diffM} dk ${diffS} sn`
+          : `${diffS} sn`;
       return {
         name: p.name,
         time: times[p.key],
-        remaining: diffH > 0 ? `${diffH} saat ${diffM} dk` : `${diffM} dk`,
+        remaining,
+        remainingSeconds: diff,
+        progress: 1 - (diff / 86400), // günlük ilerleme
       };
     }
   }
   // Tüm vakitler geçmiş, yarının imsak vakti
-  return { name: 'İmsak (yarın)', time: times.fajr, remaining: 'Yarın' };
+  const [fH, fM] = times.fajr.split(':').map(Number);
+  const fajrTomorrow = (24 * 3600 - currentSeconds) + fH * 3600 + fM * 60;
+  const tH = Math.floor(fajrTomorrow / 3600);
+  const tM = Math.floor((fajrTomorrow % 3600) / 60);
+  const tS = fajrTomorrow % 60;
+  return {
+    name: 'İmsak (yarın)',
+    time: times.fajr,
+    remaining: `${tH} saat ${tM} dk ${tS} sn`,
+    remainingSeconds: fajrTomorrow,
+    progress: 1,
+  };
 }
 
 const PRAYER_INFO = [
@@ -209,7 +230,7 @@ export default function PrayerTimesScreen() {
   const cityName = selectedCity.name;
 
   useEffect(() => {
-    const interval = setInterval(() => setNow(new Date()), 60000);
+    const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -251,7 +272,13 @@ export default function PrayerTimesScreen() {
               <ThemedText style={styles.nextLabel}>Sıradaki Vakit</ThemedText>
               <ThemedText style={styles.nextName}>{next.name}</ThemedText>
               <ThemedText style={styles.nextTime}>{next.time}</ThemedText>
-              <ThemedText style={styles.nextRemaining}>{next.remaining} kaldı</ThemedText>
+              <View style={styles.countdownContainer}>
+                <Ionicons name="time-outline" size={16} color="rgba(255,255,255,0.8)" />
+                <ThemedText style={styles.nextRemaining}>{next.remaining}</ThemedText>
+              </View>
+              <ThemedText style={styles.currentClock}>
+                {now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+              </ThemedText>
             </View>
           </LinearGradient>
         </Animated.View>
@@ -260,17 +287,27 @@ export default function PrayerTimesScreen() {
         <View style={styles.prayerList}>
           {PRAYER_INFO.map((p, index) => {
             const isNext = p.name === next.name;
+            const prayerTime = (times as any)[p.key] as string;
+            const [pH, pM] = prayerTime.split(':').map(Number);
+            const prayerSec = pH * 3600 + pM * 60;
+            const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const isPassed = prayerSec <= nowSec;
             return (
               <Animated.View key={p.key} entering={FadeInUp.delay(index * 80).duration(300)}>
-                <View style={[styles.prayerRow, isNext && styles.prayerRowActive]}>
+                <View style={[styles.prayerRow, isNext && styles.prayerRowActive, isPassed && !isNext && styles.prayerRowPassed]}>
                   <View style={[styles.prayerIcon, { backgroundColor: p.color + '18' }]}>
-                    <Ionicons name={p.icon} size={22} color={p.color} />
+                    <Ionicons name={p.icon} size={22} color={isPassed && !isNext ? '#999' : p.color} />
                   </View>
-                  <ThemedText style={[styles.prayerName, isNext && styles.prayerNameActive]}>
-                    {p.name}
-                  </ThemedText>
-                  <ThemedText style={[styles.prayerTime, isNext && styles.prayerTimeActive]}>
-                    {(times as any)[p.key]}
+                  <View style={styles.prayerNameContainer}>
+                    <ThemedText style={[styles.prayerName, isNext && styles.prayerNameActive, isPassed && !isNext && styles.prayerNamePassed]}>
+                      {p.name}
+                    </ThemedText>
+                    {isPassed && !isNext && (
+                      <ThemedText style={styles.passedLabel}>Geçti</ThemedText>
+                    )}
+                  </View>
+                  <ThemedText style={[styles.prayerTime, isNext && styles.prayerTimeActive, isPassed && !isNext && styles.prayerTimePassed]}>
+                    {prayerTime}
                   </ThemedText>
                   {isNext && (
                     <View style={styles.activeBadge}>
@@ -310,6 +347,7 @@ export default function PrayerTimesScreen() {
                   onPress={() => {
                     setSelectedCity(city);
                     setShowCityPicker(false);
+                    updatePrayerCity(city.lat, city.lng, city.name).catch(() => {});
                   }}
                 >
                   <ThemedText style={[styles.cityItemText, selectedCity.name === city.name && styles.cityItemTextActive]}>
@@ -354,7 +392,14 @@ const styles = StyleSheet.create({
   nextLabel: { fontSize: 12, color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: 1 },
   nextName: { fontSize: 22, fontWeight: '800', color: 'white', marginTop: 4 },
   nextTime: { fontSize: 42, fontWeight: '300', color: 'white', marginTop: 2, lineHeight: 48 },
-  nextRemaining: { fontSize: 14, color: 'rgba(255,255,255,0.8)', marginTop: 6, backgroundColor: 'rgba(255,255,255,0.15)', paddingHorizontal: 14, paddingVertical: 4, borderRadius: 12, overflow: 'hidden' },
+  nextRemaining: { fontSize: 14, color: 'rgba(255,255,255,0.9)', fontWeight: '600' },
+  countdownContainer: {
+    flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6,
+    backgroundColor: 'rgba(255,255,255,0.15)', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 12,
+  },
+  currentClock: {
+    fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 8, fontVariant: ['tabular-nums'],
+  },
   prayerList: { paddingHorizontal: 16 },
   prayerRow: {
     flexDirection: 'row', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 16,
@@ -368,7 +413,12 @@ const styles = StyleSheet.create({
   prayerIcon: {
     width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
   },
-  prayerName: { flex: 1, fontSize: 16, fontWeight: '600', color: '#333', marginLeft: 14 },
+  prayerName: { fontSize: 16, fontWeight: '600', color: '#333' },
+  prayerNameContainer: { flex: 1, marginLeft: 14 },
+  prayerNamePassed: { color: '#999', fontWeight: '500' },
+  prayerRowPassed: { opacity: 0.6 },
+  passedLabel: { fontSize: 11, color: '#999', marginTop: 1 },
+  prayerTimePassed: { color: '#999', fontWeight: '500' },
   prayerNameActive: { color: '#0A7B4C', fontWeight: '700' },
   prayerTime: { fontSize: 18, fontWeight: '700', color: '#333' },
   prayerTimeActive: { color: '#0A7B4C' },

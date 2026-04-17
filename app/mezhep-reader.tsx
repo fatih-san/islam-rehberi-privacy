@@ -59,11 +59,17 @@ const MEZHEP_INFO: Record<string, { title: string; icon: string; colors: [string
     colors: ['#6B3FA0', '#9C27B0'],
     desc: 'İmam Cafer es-Sadık (702-765) • Medine',
   },
+  'Maliki Mezhebi': {
+    title: 'Maliki Mezhebi',
+    icon: '🕋',
+    colors: ['#B8860B', '#DAA520'],
+    desc: 'İmam Malik bin Enes (711-795) • Medine',
+  },
   'Mezhepler': {
     title: 'Mezhep Karşılaştırması',
     icon: '⚖️',
     colors: ['#37474F', '#607D8B'],
-    desc: 'Dört büyük fıkıh mezhebinin karşılaştırılması',
+    desc: 'Beş büyük fıkıh mezhebinin karşılaştırılması',
   },
 };
 

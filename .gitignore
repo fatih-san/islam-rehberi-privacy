@@ -41,3 +41,8 @@ app-example
 # generated native folders
 /ios
 /android
+
+# temp dosyalar
+temp_docx/
+temp_doc.zip
+services/audio.ts.bak

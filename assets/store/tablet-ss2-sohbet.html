@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #FAFAFA;
+  display: flex; flex-direction: column;
+}
+
+.statusbar {
+  background: #0A472A; padding: 14px 40px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white; font-size: 22px; font-weight: 600; flex-shrink: 0;
+}
+
+.header {
+  background: linear-gradient(to right, #0A472A, #0A7B4C);
+  padding: 18px 40px; display: flex; align-items: center; gap: 24px; flex-shrink: 0;
+}
+.hdr-back {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); display: flex; align-items: center;
+  justify-content: center; font-size: 24px; color: white; flex-shrink: 0;
+}
+.hdr-title { flex: 1; }
+.hdr-name { font-size: 32px; font-weight: 800; color: white; }
+.hdr-sub { font-size: 20px; color: rgba(255,255,255,0.72); margin-top: 3px; }
+.hdr-logo {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); overflow: hidden; flex-shrink: 0;
+}
+.hdr-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* CONTENT */
+.content {
+  flex: 1; display: flex; overflow: hidden;
+}
+
+/* Sol panel - chat geçmişi */
+.left-panel {
+  width: 340px;
+  background: white;
+  border-right: 2px solid rgba(10,123,76,0.1);
+  display: flex; flex-direction: column;
+  flex-shrink: 0;
+}
+.panel-header {
+  padding: 20px 24px;
+  border-bottom: 2px solid rgba(10,123,76,0.1);
+  font-size: 20px; font-weight: 700; color: #222;
+}
+.conv-item {
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(10,123,76,0.06);
+  cursor: pointer;
+}
+.conv-item.active { background: rgba(10,123,76,0.06); }
+.conv-title { font-size: 19px; font-weight: 600; color: #222; }
+.conv-item.active .conv-title { color: #0A7B4C; }
+.conv-prev { font-size: 16px; color: #888; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv-time { font-size: 15px; color: #bbb; margin-top: 3px; }
+
+/* Sağ panel - chat */
+.right-panel {
+  flex: 1; display: flex; flex-direction: column;
+}
+
+/* AI info banner */
+.ai-info {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  padding: 18px 32px; display: flex; align-items: center; gap: 20px; flex-shrink: 0;
+}
+.ai-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); overflow: hidden; flex-shrink: 0;
+}
+.ai-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.ai-name { font-size: 22px; font-weight: 800; color: white; }
+.ai-status { font-size: 17px; color: rgba(255,255,255,0.8); margin-top: 3px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #7DF5B2; display: inline-block; }
+
+/* Mesajlar */
+.messages {
+  flex: 1; padding: 24px 32px;
+  display: flex; flex-direction: column; gap: 20px;
+  overflow: hidden;
+}
+.msg { display: flex; flex-direction: column; max-width: 72%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.ai { align-self: flex-start; align-items: flex-start; }
+.msg-who { font-size: 17px; color: #888; margin-bottom: 6px; font-weight: 600; }
+.msg.ai .msg-who { color: #0A7B4C; }
+.msg-row { display: flex; align-items: flex-start; gap: 14px; }
+.msg-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0; margin-top: 2px;
+}
+.bubble {
+  padding: 18px 26px; border-radius: 24px;
+  font-size: 21px; line-height: 1.6;
+}
+.msg.user .bubble {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  color: white; border-bottom-right-radius: 6px;
+}
+.msg.ai .bubble {
+  background: white; color: #333;
+  border: 2px solid rgba(10,123,76,0.1);
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 3px 14px rgba(10,123,76,0.06);
+}
+
+/* Önerilen sorular */
+.suggestions {
+  padding: 12px 32px; display: flex; gap: 12px; flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.sug-chip {
+  background: rgba(10,123,76,0.08); border: 2px solid rgba(10,123,76,0.2);
+  color: #0A7B4C; border-radius: 50px;
+  padding: 10px 22px; font-size: 18px; font-weight: 600;
+}
+
+/* Input */
+.input-wrap {
+  background: white; border-top: 2px solid rgba(10,123,76,0.1);
+  padding: 18px 32px; display: flex; gap: 16px; align-items: center; flex-shrink: 0;
+}
+.input-box {
+  flex: 1; background: #F5F5F5; border: 2px solid rgba(10,123,76,0.15);
+  border-radius: 50px; padding: 16px 28px; font-size: 20px; color: #999;
+}
+.send-btn {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; flex-shrink: 0; color: white;
+}
+</style>
+</head>
+<body>
+  <div class="statusbar">
+    <span>9:41  Çarşamba, 9 Nisan 2026</span>
+    <span>&#128246;  &#128267;&#128267; 100%</span>
+  </div>
+
+  <div class="header">
+    <div class="hdr-back">&#8592;</div>
+    <div class="hdr-title">
+      <div class="hdr-name">AI İslami Sohbet</div>
+      <div class="hdr-sub">Yapay Zeka Destekli İslami Danışman</div>
+    </div>
+    <div class="hdr-logo">
+      <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png"/>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Sol: sohbet geçmişi -->
+    <div class="left-panel">
+      <div class="panel-header">💬 Sohbet Geçmişi</div>
+      <div class="conv-item active">
+        <div class="conv-title">Namaz ve Fıkıh</div>
+        <div class="conv-prev">Namaz kaç vakittir ve farz mı?</div>
+        <div class="conv-time">Az önce</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-title">Kuran Sureleri</div>
+        <div class="conv-prev">Fatiha suresinin anlamı...</div>
+        <div class="conv-time">1 saat önce</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-title">Oruç Hükümleri</div>
+        <div class="conv-prev">Ramazan orucunun şartları</div>
+        <div class="conv-time">Dün</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-title">Zekat Hesabı</div>
+        <div class="conv-prev">Zekat nisabı ne kadardır?</div>
+        <div class="conv-time">2 gün önce</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-title">Hac ve Umre</div>
+        <div class="conv-prev">Hac farz olma şartları</div>
+        <div class="conv-time">3 gün önce</div>
+      </div>
+    </div>
+
+    <!-- Sağ: aktif chat -->
+    <div class="right-panel">
+      <div class="ai-info">
+        <div class="ai-avatar">
+          <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png"/>
+        </div>
+        <div>
+          <div class="ai-name">İslam Rehberi AI</div>
+          <div class="ai-status"><span class="dot"></span> Çevrimiçi — Kuran, Hadis, Fıkıh konularında yardımcı olabilirim</div>
+        </div>
+      </div>
+
+      <div class="messages">
+        <!-- Kullanıcı -->
+        <div class="msg user">
+          <div class="msg-who">Ben</div>
+          <div class="bubble">Namaz kaç vakittir ve İslam'da yeri nedir?</div>
+        </div>
+
+        <!-- AI -->
+        <div class="msg ai">
+          <div class="msg-who">İslam Rehberi AI</div>
+          <div class="msg-row">
+            <div class="msg-avatar">🤖</div>
+            <div class="bubble">Namaz günde beş vakit olup İslam'ın beş şartından biridir. Sabah, öğle, ikindi, akşam ve yatsı vakitlerinde kılınır. Hicretin ikinci yılında farz kılınmıştır. Kuran'da 700'den fazla ayette namaza atıfta bulunulmuştur. 🕌</div>
+          </div>
+        </div>
+
+        <!-- Kullanıcı -->
+        <div class="msg user">
+          <div class="msg-who">Ben</div>
+          <div class="bubble">Sabah namazının rekât sayısı kaçtır?</div>
+        </div>
+
+        <!-- AI -->
+        <div class="msg ai">
+          <div class="msg-who">İslam Rehberi AI</div>
+          <div class="msg-row">
+            <div class="msg-avatar">🤖</div>
+            <div class="bubble">Sabah namazı 4 rekâttır: 2 rekât sünnet + 2 rekât farz. Sünnet namazı, Peygamber Efendimiz'in (sav) devamlı kıldığı namazlar arasında en değerlisi olarak kabul edilir. 📖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Önerilen sorular -->
+      <div class="suggestions">
+        <div class="sug-chip">🕌 Öğle namazı kaç rekât?</div>
+        <div class="sug-chip">📖 Namazla ilgili ayetler</div>
+        <div class="sug-chip">🤲 Namaz duaları</div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-wrap">
+        <div class="input-box">Sorunuzu yazın...</div>
+        <div class="send-btn">&#10148;</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

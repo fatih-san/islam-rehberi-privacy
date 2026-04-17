@@ -11,6 +11,7 @@ import {
     FlatList,
     KeyboardAvoidingView,
     Platform,
+    Animated as RNAnimated,
     StyleSheet,
     TextInput,
     TouchableOpacity,
@@ -18,6 +19,64 @@ import {
     View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+const LOADING_MESSAGES = [
+  'Yanıt hazırlanıyor',
+  'Kaynaklara bakılıyor',
+  'Düşünülüyor',
+  'Cevap oluşturuluyor',
+  'Bilgiler derleniyor',
+  'Kaynaklar taranıyor',
+];
+
+function AnimatedLoadingIndicator() {
+  const [messageIndex, setMessageIndex] = useState(0);
+  const dot1 = useRef(new RNAnimated.Value(0.3)).current;
+  const dot2 = useRef(new RNAnimated.Value(0.3)).current;
+  const dot3 = useRef(new RNAnimated.Value(0.3)).current;
+  const textOpacity = useRef(new RNAnimated.Value(1)).current;
+
+  useEffect(() => {
+    // Dot pulsing animation
+    const animateDot = (dot: RNAnimated.Value, delay: number) =>
+      RNAnimated.loop(
+        RNAnimated.sequence([
+          RNAnimated.delay(delay),
+          RNAnimated.timing(dot, { toValue: 1, duration: 400, useNativeDriver: true }),
+          RNAnimated.timing(dot, { toValue: 0.3, duration: 400, useNativeDriver: true }),
+        ])
+      );
+    const a1 = animateDot(dot1, 0);
+    const a2 = animateDot(dot2, 200);
+    const a3 = animateDot(dot3, 400);
+    a1.start(); a2.start(); a3.start();
+    return () => { a1.stop(); a2.stop(); a3.stop(); };
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // Fade out → change text → fade in
+      RNAnimated.timing(textOpacity, { toValue: 0, duration: 250, useNativeDriver: true }).start(() => {
+        setMessageIndex(prev => (prev + 1) % LOADING_MESSAGES.length);
+        RNAnimated.timing(textOpacity, { toValue: 1, duration: 250, useNativeDriver: true }).start();
+      });
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <View style={styles.loadingContainer}>
+      <View style={styles.typingDots}>
+        <RNAnimated.View style={[styles.dot, { opacity: dot1 }]} />
+        <RNAnimated.View style={[styles.dot, { opacity: dot2 }]} />
+        <RNAnimated.View style={[styles.dot, { opacity: dot3 }]} />
+      </View>
+      <RNAnimated.Text style={[styles.loadingText, { opacity: textOpacity }]}>
+        {LOADING_MESSAGES[messageIndex]}...
+      </RNAnimated.Text>
+    </View>
+  );
+}
 
 interface Message {
   id: string;
@@ -184,16 +243,7 @@ export default function TextChatScreen() {
         />
 
         {/* Loading */}
-        {isLoading && (
-          <View style={styles.loadingContainer}>
-            <View style={styles.typingDots}>
-              <View style={styles.dot} />
-              <View style={[styles.dot, { opacity: 0.6 }]} />
-              <View style={[styles.dot, { opacity: 0.3 }]} />
-            </View>
-            <ThemedText style={styles.loadingText}>Yanıt hazırlanıyor...</ThemedText>
-          </View>
-        )}
+        {isLoading && <AnimatedLoadingIndicator />}
 
         {/* Input */}
         <ThemedView style={styles.inputContainer}>

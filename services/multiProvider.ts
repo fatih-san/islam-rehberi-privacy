@@ -321,7 +321,7 @@ export function composeLocalResponse(query: string, results: SearchResult[]): st
   }
 
   // En iyi sonucu bul (ana cevap için)
-  const priorityOrder = ['fiqh', 'knowledge', 'encyclopedia', 'dua', 'siyer', 'sahabe', 'quran', 'hadith'];
+  const priorityOrder = ['fiqh', 'fiqhEk', 'knowledge', 'tefsir', 'kelam', 'encyclopedia', 'tasavvuf', 'islamDusunce', 'dua', 'siyer', 'siyerEk', 'sahabe', 'quran', 'hadith'];
   let mainResult: SearchResult | null = null;
   for (const type of priorityOrder) {
     if (byType[type]?.length) {
@@ -335,8 +335,8 @@ export function composeLocalResponse(query: string, results: SearchResult[]): st
   // 1. Giriş cümlesi
   paragraphs.push(getIntroSentence(intent, query, mainTitle));
 
-  // 2. Ana bilgi bloğu (fıkıh / bilgi tabanı / ansiklopedi)
-  const mainTypes = ['fiqh', 'knowledge', 'encyclopedia'];
+  // 2. Ana bilgi bloğu (fıkıh / bilgi tabanı / ansiklopedi / tefsir / kelam / tasavvuf / düşünce)
+  const mainTypes = ['fiqh', 'fiqhEk', 'knowledge', 'tefsir', 'kelam', 'encyclopedia', 'tasavvuf', 'islamDusunce'];
   for (const type of mainTypes) {
     const items = byType[type]?.slice(0, 2);
     if (!items?.length) continue;
@@ -347,6 +347,21 @@ export function composeLocalResponse(query: string, results: SearchResult[]): st
         const mezhep = r.extra?.mezhep ? ` (${r.extra.mezhep} mezhebine göre)` : '';
         paragraphs.push(`**${r.title}**${mezhep}\n\n${content}${ruling}`);
         sources.add('Fıkıh / İlmihal');
+      } else if (r.type === 'fiqhEk') {
+        paragraphs.push(`**${r.title}**\n\n${content}`);
+        sources.add(r.source || 'Fıkıh Kaynakları');
+      } else if (r.type === 'tefsir') {
+        paragraphs.push(`📖 **${r.title}**\n\n${content}`);
+        sources.add(r.source || 'Tefsir');
+      } else if (r.type === 'kelam') {
+        paragraphs.push(`📖 **${r.title}**\n\n${content}`);
+        sources.add(r.source || 'Kelam / Akaid');
+      } else if (r.type === 'tasavvuf') {
+        paragraphs.push(`📖 **${r.title}**\n\n${content}`);
+        sources.add(r.source || 'Tasavvuf');
+      } else if (r.type === 'islamDusunce') {
+        paragraphs.push(`📖 **${r.title}**\n\n${content}`);
+        sources.add(r.source || 'İslam Düşüncesi');
       } else {
         paragraphs.push(content);
         sources.add(r.source || 'İslam Ansiklopedisi');
@@ -405,7 +420,7 @@ export function composeLocalResponse(query: string, results: SearchResult[]): st
   }
 
   // 6. Siyer bilgisi
-  const siyerItems = byType['siyer']?.slice(0, 2);
+  const siyerItems = [...(byType['siyer'] || []), ...(byType['siyerEk'] || [])].slice(0, 2);
   if (siyerItems?.length) {
     const siyerIntro = paragraphs.length > 1 ? getTransitionSentence('siyer') : '';
     const parts: string[] = [];
@@ -449,7 +464,7 @@ export function buildLLMContext(results: SearchResult[], maxLength = 3000): stri
 
   // Öncelik sırası: QA > fiqh > knowledge > encyclopedia > dua > siyer > sahabe > quran > hadith
   const sorted = [...results].sort((a, b) => {
-    const typePriority: Record<string, number> = { qaCache: 7, fiqh: 6, knowledge: 5, encyclopedia: 4, dua: 4, siyer: 3, sahabe: 3, quran: 2, hadith: 1 };
+    const typePriority: Record<string, number> = { qaCache: 7, fiqh: 6, fiqhEk: 6, tefsir: 5.5, kelam: 5.5, knowledge: 5, tasavvuf: 5, islamDusunce: 5, encyclopedia: 4, dua: 4, siyer: 3, siyerEk: 3, sahabe: 3, quran: 2, hadith: 1 };
     return (typePriority[b.type] || 0) - (typePriority[a.type] || 0);
   });
 
@@ -490,6 +505,18 @@ function formatResultForContext(r: SearchResult): string {
       return `[SİYER - ${r.extra?.year || ''}] ${r.title}: ${r.content.slice(0, 400)}`;
     case 'sahabe':
       return `[SAHABE] ${r.title}: ${r.content.slice(0, 400)}`;
+    case 'tefsir':
+      return `[TEFSİR - ${r.source}] ${r.title}: ${r.content.slice(0, 500)}`;
+    case 'kelam':
+      return `[KELAM/AKAİD - ${r.source}] ${r.title}: ${r.content.slice(0, 500)}`;
+    case 'tasavvuf':
+      return `[TASAVVUF - ${r.source}] ${r.title}: ${r.content.slice(0, 500)}`;
+    case 'islamDusunce':
+      return `[İSLAM DÜŞÜNCESİ - ${r.source}] ${r.title}: ${r.content.slice(0, 500)}`;
+    case 'siyerEk':
+      return `[SİYER - ${r.source}] ${r.title}: ${r.content.slice(0, 400)}`;
+    case 'fiqhEk':
+      return `[FIKIH - ${r.source}] ${r.title}: ${r.content.slice(0, 400)}`;
     default:
       return `[KAYNAK] ${r.content.slice(0, 300)}`;
   }

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  background: #0A472A;
+  height: 500px;
+  overflow: hidden;
+}
+body {
+  width: 1024px;
+  height: 500px;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #0A7B4C 0%, #10A85F 45%, #0A472A 100%);
+  display: flex;
+  position: relative;
+}
+
+/* Dekoratif daireler */
+.deco1 {
+  position: absolute;
+  width: 640px; height: 640px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.06);
+  top: -220px; left: -80px;
+  pointer-events: none;
+}
+.deco2 {
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  top: -80px; left: 40px;
+  pointer-events: none;
+}
+
+/* SOL PANEL */
+.left {
+  width: 440px;
+  padding: 44px 20px 44px 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.logo-wrap {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.2);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.14), 0 8px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.logo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.brand-text .line1 {
+  font-size: 35px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+.brand-text .line2 {
+  font-size: 35px;
+  font-weight: 900;
+  color: #FFD700;
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 14px;
+  color: rgba(255,255,255,0.84);
+  margin-bottom: 24px;
+  line-height: 1.55;
+  border-left: 3px solid rgba(255,215,0,0.65);
+  padding-left: 12px;
+}
+
+.badges { display: flex; flex-direction: column; gap: 8px; }
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  padding: 7px 14px;
+  color: white;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.badge .icn { font-size: 17px; }
+
+/* SAG PANEL - TELEFON */
+.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 36px;
+  z-index: 2;
+}
+
+/* Telefon disari */
+.phone {
+  width: 220px;
+  height: 454px;
+  background: #111113;
+  border-radius: 37px;
+  padding: 3px;
+  box-shadow: 0 28px 72px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.07);
+  transform: rotate(3deg);
+  position: relative;
+  top: 14px;
+  flex-shrink: 0;
+}
+
+/* Notch */
+.notch {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px; height: 14px;
+  background: #111113;
+  border-radius: 0 0 10px 10px;
+  z-index: 10;
+}
+
+/* Yan butonlar */
+.btn-left-top {
+  position: absolute;
+  left: -2px; top: 112px;
+  width: 3px; height: 36px;
+  background: #2A2A2E;
+  border-radius: 2px;
+}
+.btn-left-bot {
+  position: absolute;
+  left: -2px; top: 158px;
+  width: 3px; height: 36px;
+  background: #2A2A2E;
+  border-radius: 2px;
+}
+.btn-right {
+  position: absolute;
+  right: -2px; top: 128px;
+  width: 3px; height: 48px;
+  background: #2A2A2E;
+  border-radius: 2px;
+}
+
+/* Ekran */
+.screen {
+  width: 100%;
+  height: 100%;
+  background: #FAFAFA;
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Header */
+.app-header {
+  background: linear-gradient(to right, #0A472A, #0A7B4C);
+  padding: 18px 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.hdr-logo {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.hdr-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.hdr-names { flex: 1; }
+.hdr-name { font-size: 11px; font-weight: 700; color: white; }
+.hdr-sub { font-size: 7.5px; color: rgba(255,255,255,0.72); }
+.hdr-gear {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: white;
+  flex-shrink: 0;
+}
+
+/* Hero serit */
+.hero {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  padding: 5px 12px 6px;
+  font-size: 7.5px;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Icerik alani */
+.content {
+  flex: 1;
+  padding: 7px 7px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* Hicri Takvim karti */
+.cal-card {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: white;
+  flex-shrink: 0;
+}
+.cal-title { font-size: 13px; font-weight: 700; }
+.cal-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+.cal-lbl, .cal-date { font-size: 7.5px; color: rgba(255,255,255,0.8); }
+
+/* Feature grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.fcard {
+  background: white;
+  border: 1px solid rgba(10,123,76,0.12);
+  border-radius: 9px;
+  padding: 7px 7px 6px;
+  box-shadow: 0 1px 5px rgba(10,123,76,0.07);
+}
+.fcard .fi { font-size: 15px; margin-bottom: 4px; display: block; }
+.fcard .fn { font-size: 8px; font-weight: 700; color: #0A7B4C; }
+.fcard .fd { font-size: 7px; color: #999; margin-top: 1px; }
+
+/* CTA butonu */
+.cta {
+  background: linear-gradient(to right, #0A7B4C, #10A85F);
+  border-radius: 18px;
+  padding: 8px;
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* Home indicator */
+.home {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-bar { width: 44px; height: 4px; background: #CCC; border-radius: 2px; }
+</style>
+</head>
+<body>
+  <div class="deco1"></div>
+  <div class="deco2"></div>
+
+  <!-- SOL TARAF -->
+  <div class="left">
+    <div class="brand">
+      <div class="logo-wrap">
+        <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png" alt="Logo"/>
+      </div>
+      <div class="brand-text">
+        <div class="line1">İslam Rehberi</div>
+        <div class="line2">AI</div>
+      </div>
+    </div>
+
+    <p class="tagline">Yapay Zeka Destekli<br>İslami Bilgi Platformu</p>
+
+    <div class="badges">
+      <div class="badge"><span class="icn">📖</span> Kuran, Hadis ve Fıkıh</div>
+      <div class="badge"><span class="icn">🕌</span> Namaz Vakitleri &amp; Kıble</div>
+      <div class="badge"><span class="icn">🤖</span> Yapay Zeka Asistanı</div>
+    </div>
+  </div>
+
+  <!-- SAG TARAF - TELEFON -->
+  <div class="right">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="btn-left-top"></div>
+      <div class="btn-left-bot"></div>
+      <div class="btn-right"></div>
+
+      <div class="screen">
+        <!-- App Header -->
+        <div class="app-header">
+          <div class="hdr-logo">
+            <img src="file:///c:/Users/SANCAKTAR/Desktop/yapayzeka/assets/images/logo.png" alt=""/>
+          </div>
+          <div class="hdr-names">
+            <div class="hdr-name">İslam Rehberi AI</div>
+            <div class="hdr-sub">Yapay Zeka Destekli</div>
+          </div>
+          <div class="hdr-gear">&#9881;</div>
+        </div>
+
+        <!-- Hero serit -->
+        <div class="hero">
+          Kuran, Hadis ve İslam fıkhında yapay zeka desteği alın
+        </div>
+
+        <!-- Icerik -->
+        <div class="content">
+          <!-- Hicri Takvim -->
+          <div class="cal-card">
+            <div class="cal-title">🌙 10 Şevval 1447</div>
+            <div class="cal-row">
+              <span class="cal-lbl">Hicri Takvim</span>
+              <span class="cal-date">Nisan 2026</span>
+            </div>
+          </div>
+
+          <!-- Kart griidi -->
+          <div class="grid">
+            <div class="fcard">
+              <span class="fi">📚</span>
+              <div class="fn">İslami Kaynak</div>
+              <div class="fd">Kuran ve Hadis</div>
+            </div>
+            <div class="fcard">
+              <span class="fi">🕌</span>
+              <div class="fn">Namaz Vakti</div>
+              <div class="fd">Günlük takvim</div>
+            </div>
+            <div class="fcard">
+              <span class="fi">🧭</span>
+              <div class="fn">Kıble Pusulası</div>
+              <div class="fd">Kıble yönü</div>
+            </div>
+            <div class="fcard">
+              <span class="fi">🤖</span>
+              <div class="fn">AI Sohbet</div>
+              <div class="fd">7/24 rehberlik</div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="cta">💬 Hemen Başlayın</div>
+
+          <div class="home"><div class="home-bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

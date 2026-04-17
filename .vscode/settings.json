@@ -3,5 +3,19 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "chat.tools.terminal.autoApprove": {
+    "/^npx eas-cli update --channel preview --message \"Ses tanıma iyileştirme: hata mesajları \\+ Groq Whisper yedek\"$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^npx eas-cli update --channel preview --message \"Ses sistemi tamamen yeniden yazıldı: mono 16kHz kayıt, metering, Groq Whisper birincil, detaylı hata kodları\"$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^npx eas-cli update:list --branch preview --limit 3 2>&1$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
   }
 }

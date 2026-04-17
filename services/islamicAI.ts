@@ -3,6 +3,7 @@ import { searchSurahByName } from '../data/quran/quranMeta';
 import { databaseService } from './database';
 import { composeLocalResponse, multiProvider } from './multiProvider';
 import { smartSearch } from './smartSearch';
+import { searchWebFallback, searchWebWithGemini } from './webSearch';
 
 export interface AIResponse {
   text: string;
@@ -193,6 +194,22 @@ export class IslamicAI {
   }
 
   async processQuery(query: string): Promise<AIResponse> {
+    // Genel zaman aşımı: 25 saniye içinde cevap döndürülmezse fallback
+    const timeoutPromise = new Promise<AIResponse>((resolve) => {
+      setTimeout(() => {
+        resolve({
+          text: 'Yanıt oluşturulurken zaman aşımına uğradı. İnternet bağlantınızı kontrol edip tekrar deneyin.\n\n💡 Şu konularda size yardımcı olabilirim:\n• Kuran-ı Kerim ve Hadis\n• İbadetler ve Fıkıh\n• İslam Tarihi ve Siyer',
+          confidence: 0.3,
+          relatedQuestions: ['Namaz nasıl kılınır?', 'Fatiha suresi', 'Oruç nedir?'],
+          conversationContext: this.currentContext
+        });
+      }, 25000);
+    });
+
+    return Promise.race([this._processQueryInternal(query), timeoutPromise]);
+  }
+
+  private async _processQueryInternal(query: string): Promise<AIResponse> {
     // BM25 indekslerini başlat (ilk çağrıda tembel yükleme)
     smartSearch.initialize();
 
@@ -421,7 +438,36 @@ export class IslamicAI {
       };
     }
 
-    // 6) Hiçbir kaynak bulunamadı
+    // 6) Hiçbir kaynak bulunamadı → web'den ara
+    try {
+      // Önce Gemini grounding (Google Search) dene
+      const webResult = await searchWebWithGemini(query);
+      if (webResult) {
+        return {
+          text: webResult + '\n\n🌐 _Bu bilgi web kaynaklarından derlenmiştir._',
+          source: 'Web Arama',
+          confidence: 0.7,
+          relatedQuestions: this.generateSmartFollowUps(query, analysis),
+          conversationContext: this.currentContext
+        };
+      }
+
+      // Grounding çalışmazsa düz Gemini fallback
+      const fallbackResult = await searchWebFallback(query);
+      if (fallbackResult) {
+        return {
+          text: fallbackResult,
+          source: 'AI Genel Bilgi',
+          confidence: 0.6,
+          relatedQuestions: this.generateSmartFollowUps(query, analysis),
+          conversationContext: this.currentContext
+        };
+      }
+    } catch (e) {
+      console.warn('Web arama fallback hatası:', e);
+    }
+
+    // 7) Hiçbir şey bulunamadı
     return {
       text: `Bu konuda veritabanımda yeterli bilgi bulunamadı. Sorunuzu farklı kelimelerle tekrar deneyebilirsiniz.\n\n💡 Şu konularda size yardımcı olabilirim:\n• Kuran-ı Kerim (114 sure, 6236 ayet)\n• Hadis-i Şerif (Kütüb-i Sitte, 30.000+ hadis)\n• İbadetler (namaz, oruç, hac, zekat)\n• İslam İlmihali ve Fıkıh\n• İslam Tarihi ve Siyer\n• Ahlak ve Tasavvuf`,
       confidence: 0.3,

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #FAFAFA; display: flex; flex-direction: column;
+}
+.statusbar {
+  background: #0A472A; padding: 18px 32px 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white; font-size: 26px; font-weight: 600; flex-shrink: 0;
+}
+.header {
+  background: linear-gradient(to right, #0A472A, #0A7B4C);
+  padding: 22px 36px; display: flex; align-items: center; gap: 22px; flex-shrink: 0;
+}
+.back-btn {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); display: flex; align-items: center;
+  justify-content: center; font-size: 36px; color: white; flex-shrink: 0;
+}
+.hdr-title { flex: 1; }
+.hdr-name { font-size: 40px; font-weight: 800; color: white; }
+.hdr-sub { font-size: 26px; color: rgba(255,255,255,0.72); margin-top: 4px; }
+.hdr-btn {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); display: flex; align-items: center;
+  justify-content: center; font-size: 34px; color: white; flex-shrink: 0;
+}
+
+/* Sure başlığı kartı */
+.surah-card {
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  margin: 0; padding: 44px 52px; color: white; flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(10,123,76,0.35);
+  text-align: center;
+}
+.surah-number { font-size: 28px; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
+.surah-name { font-size: 68px; font-weight: 900; }
+.surah-name-ar { font-size: 52px; margin-top: 8px; font-family: 'Segoe UI', serif; }
+.surah-info { font-size: 26px; color: rgba(255,255,255,0.8); margin-top: 12px; }
+.bismillah { font-size: 34px; margin-top: 20px; font-family: 'Segoe UI', serif; color: rgba(255,255,255,0.95); }
+
+/* Ayetler listesi */
+.ayets { flex: 1; padding: 24px 36px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; }
+.ayet {
+  background: white; border-radius: 24px;
+  border: 2px solid rgba(10,123,76,0.1);
+  padding: 32px 36px;
+  box-shadow: 0 3px 16px rgba(10,123,76,0.06);
+}
+.ayet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.ayet-no {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7B4C, #10A85F);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; color: white;
+}
+.ayet-actions { display: flex; gap: 16px; }
+.ayet-act {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(10,123,76,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+}
+.ayet-arabic {
+  font-size: 40px; text-align: right; color: #222;
+  line-height: 1.8; direction: rtl;
+  font-family: 'Segoe UI', serif;
+  margin-bottom: 14px;
+}
+.ayet-meal { font-size: 27px; color: #555; line-height: 1.6; }
+
+/* Bottom nav */
+.bottom-nav {
+  background: white; border-top: 2px solid rgba(10,123,76,0.1);
+  padding: 12px 0 6px; display: flex; justify-content: space-around; flex-shrink: 0;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nav-item .ni { font-size: 38px; }
+.nav-item .nl { font-size: 22px; color: #999; }
+.nav-item.active .ni { filter: drop-shadow(0 0 4px rgba(10,123,76,0.6)); }
+.nav-item.active .nl { color: #0A7B4C; font-weight: 700; }
+
+.home { height: 48px; display: flex; align-items: center; justify-content: center; background: white; flex-shrink: 0; }
+.home-bar { width: 160px; height: 10px; background: #CCC; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <div class="statusbar">
+    <span>9:41</span>
+    <span>&#128246; &#128267; &#128267;</span>
+  </div>
+
+  <div class="header">
+    <div class="back-btn">&#8592;</div>
+    <div class="hdr-title">
+      <div class="hdr-name">Kuran-ı Kerim</div>
+      <div class="hdr-sub">Türkçe Meal ile</div>
+    </div>
+    <div class="hdr-btn">🔖</div>
+    <div class="hdr-btn">🔍</div>
+  </div>
+
+  <!-- Sure bilgisi -->
+  <div class="surah-card">
+    <div class="surah-number">1. Sure</div>
+    <div class="surah-name">Fatiha Suresi</div>
+    <div class="surah-name-ar">الفاتحة</div>
+    <div class="surah-info">Mekki · 7 Ayet · Açılış</div>
+    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖيمِ</div>
+  </div>
+
+  <!-- Ayetler -->
+  <div class="ayets">
+    <div class="ayet">
+      <div class="ayet-header">
+        <div class="ayet-no">1</div>
+        <div class="ayet-actions">
+          <div class="ayet-act">▶️</div>
+          <div class="ayet-act">🔖</div>
+        </div>
+      </div>
+      <div class="ayet-arabic">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمٖينَۙ</div>
+      <div class="ayet-meal">Hamd, âlemlerin Rabbi olan Allah'a mahsustur.</div>
+    </div>
+
+    <div class="ayet">
+      <div class="ayet-header">
+        <div class="ayet-no">2</div>
+        <div class="ayet-actions">
+          <div class="ayet-act">▶️</div>
+          <div class="ayet-act">🔖</div>
+        </div>
+      </div>
+      <div class="ayet-arabic">اَلرَّحْمٰنِ الرَّحٖيمِۙ</div>
+      <div class="ayet-meal">O, Rahmân ve Rahîm'dir.</div>
+    </div>
+
+    <div class="ayet">
+      <div class="ayet-header">
+        <div class="ayet-no">3</div>
+        <div class="ayet-actions">
+          <div class="ayet-act">▶️</div>
+          <div class="ayet-act">🔖</div>
+        </div>
+      </div>
+      <div class="ayet-arabic">مَالِكِ يَوْمِ الدّٖينِۜ</div>
+      <div class="ayet-meal">Din (hesap) gününün sahibidir.</div>
+    </div>
+
+    <div class="ayet">
+      <div class="ayet-header">
+        <div class="ayet-no">4</div>
+        <div class="ayet-actions">
+          <div class="ayet-act">▶️</div>
+          <div class="ayet-act">🔖</div>
+        </div>
+      </div>
+      <div class="ayet-arabic">اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعٖينُۜ</div>
+      <div class="ayet-meal">Yalnız sana ibadet eder, yalnız senden yardım dileriz.</div>
+    </div>
+
+    <div class="ayet">
+      <div class="ayet-header">
+        <div class="ayet-no">5</div>
+        <div class="ayet-actions">
+          <div class="ayet-act">▶️</div>
+          <div class="ayet-act">🔖</div>
+        </div>
+      </div>
+      <div class="ayet-arabic">اِهْدِنَا الصِّرَاطَ الْمُسْتَقٖيمَۙ</div>
+      <div class="ayet-meal">Bizi doğru yola ilet.</div>
+    </div>
+  </div>
+
+  <div class="home"><div class="home-bar"></div></div>
+</body>
+</html>

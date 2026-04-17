@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "platforms": [
       "ios",
-      "android"
+      "android",
+      "web"
     ],
     "description": "Kuran, Hadis ve İslam fıkhı konularında yapay zeka destekli rehber. 6236 ayet, 36.000+ hadis, 100+ fıkıh konusu, 120+ dua ile İslami bilgiye anında ulaşın.",
     "ios": {
@@ -35,7 +36,14 @@
       "package": "com.islamrehberi.ai",
       "versionCode": 1,
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
       ]
     },
     "web": {
@@ -75,7 +83,18 @@
       ],
       "./plugins/fix-package-name",
       "./plugins/fix-hdata-compression",
-      "expo-updates"
+      "./plugins/fix-duplicate-classes",
+      "expo-updates",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#0A7B4C",
+          "defaultChannel": "prayer-times",
+          "enableBackgroundRemoteNotifications": false
+        }
+      ],
+      "@react-native-voice/voice"
     ],
     "experiments": {
       "typedRoutes": true
@@ -86,17 +105,18 @@
       },
       "privacyPolicyUrl": "https://islamrehberiai.github.io/privacy-policy",
       "eas": {
-        "projectId": "811cae9f-ed37-40f9-806e-77f2cb35b251"
+        "projectId": "33f73e40-735b-408a-9847-619294278e69"
       }
     },
     "updates": {
-      "url": "https://u.expo.dev/811cae9f-ed37-40f9-806e-77f2cb35b251",
+      "url": "https://u.expo.dev/33f73e40-735b-408a-9847-619294278e69",
       "enabled": true,
       "fallbackToCacheTimeout": 3000,
       "checkAutomatically": "ON_LOAD"
     },
     "runtimeVersion": {
       "policy": "appVersion"
-    }
+    },
+    "owner": "fatihtogluk"
   }
 }

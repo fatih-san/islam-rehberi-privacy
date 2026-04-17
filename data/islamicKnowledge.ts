@@ -867,6 +867,90 @@ export const islamicKnowledgeBase: IslamicKnowledge[] = [
     answer: 'Amenerrasulü, Bakara suresinin son iki ayetidir (285-286). Hz. Peygamber: "Kim gece Bakara suresinin son iki ayetini okursa, bu onun için yeterlidir." (Buhari) 285. Ayet: "Peygamber, Rabbinden kendisine indirilene iman etti, müminler de. Her biri Allah\'a, meleklerine, kitaplarına ve peygamberlerine iman etti..." 286. Ayet: "Allah hiçbir kimseye gücünün yetmeyeceği şeyi yüklemez..." Miraç gecesinde Peygamberimize doğrudan verilmiş ayetlerdendir.',
     source: 'Kuran-ı Kerim, Bakara 285-286',
     keywords: ['amenerrasulü', 'bakara', 'son iki ayet', '285', '286', 'gece', 'fazilet']
+  },
+
+  // ══════════════════════════════════════
+  // İSLAM TARİHİ VE MEDENİYET
+  // ══════════════════════════════════════
+  {
+    id: '101',
+    category: 'Tarih',
+    question: 'Emeviler ve Abbasiler dönemi hakkında bilgi',
+    answer: 'Emeviler (661-750): Hz. Muaviye tarafından kuruldu. Başkent Şam. İslam devletinin sınırları İspanya\'dan Çin\'e kadar genişledi. Ömer bin Abdülaziz adaletli yönetimiyle tanınır (beşinci halife). Kerbela olayı (680) bu dönemde yaşandı. Arapçayı resmi dil yaptılar. Abbasiler (750-1258): Ebu\'l-Abbas es-Seffah tarafından kuruldu. Başkent Bağdat. İslam\'ın altın çağı bu dönemde yaşandı. Beytül Hikme (Bilgelik Evi) kuruldu — Yunanca, Farsça, Hintçe eserler Arapça\'ya çevrildi. Harun Reşid ve Me\'mun dönemleri zirvedir. 1258\'de Moğol istilasıyla yıkıldı.',
+    source: 'İslam Tarihi',
+    keywords: ['emevi', 'abbasi', 'muaviye', 'bağdat', 'şam', 'altın çağ', 'tarih']
+  },
+  {
+    id: '102',
+    category: 'Tarih',
+    question: 'Endülüs (İslam İspanyası) hakkında bilgi',
+    answer: 'Endülüs (711-1492): Tarık bin Ziyad\'ın 711\'de İspanya\'yı fethiyle başladı. Tarık ordusuyla Cebelitarık Boğazı\'nı geçti (Cebelitarık = Tarık\'ın Dağı). Kurtuba, Gırnata, İşbiliye büyük şehirlerdi. Kurtuba Ulu Camii mimari şaheseri. Kurtuba kütüphanesinde 400.000+ el yazması vardı — Avrupa\'nın en büyüğü. İbn Rüşd (felsefe), İbnü\'l-Arabi (tasavvuf), İbn Hazm (fıkıh), Zehravi (cerrahi) gibi alimler yetişti. Müslümanlar, Hristiyanlar ve Yahudiler birlikte yaşadı (convivencia). 1492\'de Gırnata\'nın düşmesiyle sona erdi. Avrupa Rönesansı\'na büyük katkı sağladı.',
+    source: 'İslam Tarihi',
+    keywords: ['endülüs', 'ispanya', 'tarık', 'kurtuba', 'gırnata', 'medeniyet', 'bilim']
+  },
+  {
+    id: '103',
+    category: 'Kavramlar',
+    question: 'Bid\'at nedir? Çeşitleri nelerdir?',
+    answer: 'Bid\'at, Hz. Peygamber döneminde olmayıp sonradan dine eklenen uygulamalardır. Hz. Peygamber: "Her bid\'at dalalettir (sapıklıktır)" (Müslim). İmam Şafii bid\'atı ikiye ayırmıştır: 1) Bid\'at-ı Hasene (güzel bid\'at): Kuran\'a ve Sünnete aykırı olmayan yenilikler — teravih namazının cemaatle kılınması (Hz. Ömer düzenledi), Kuran\'a hareke konulması, hadis kitaplarının tasnifi. Hz. Ömer: "Bu ne güzel bid\'at!" demiştir. 2) Bid\'at-ı Seyyie (kötü bid\'at): İnanç ve ibadette Kuran-Sünnet\'e aykırı uygulamalar — bunlar reddedilir. Alimler arasında bid\'at tanımı ve kapsamı konusunda farklı görüşler vardır.',
+    source: 'Müslim, İslam Fıkhı',
+    keywords: ['bidat', 'yenilik', 'sünnet', 'hasene', 'seyyie', 'dalaet']
+  },
+  {
+    id: '104',
+    category: 'Kavramlar',
+    question: 'İslam\'da şefaat nedir?',
+    answer: 'Şefaat, kıyamet gününde Allah\'ın izniyle peygamberlerin ve salih kulların günahkâr müminlere yardım etmesidir. Büyük Şefaat (Şefaat-i Uzma): Mahşer meydanında insanlar sıkıntıdan bunaldığında Hz. Muhammed\'in hesabın başlaması için şefaat etmesi — Makam-ı Mahmud. Hz. Peygamber: "Şefaatim ümmetimin büyük günah sahipleri içindir" (Tirmizi). Şefaat edecekler: Peygamberler, alimler, şehitler, hafızlar, Kuran. Şefaatin şartları: 1) Allah\'ın izni: "Allah\'ın izni olmadan katında şefaat edecek olan kimdir?" (Bakara 255). 2) Allah\'ın razı olması. 3) Şirk koşmamış olmak. Mutezile şefaati kabul etmez, Ehl-i Sünnet kabul eder.',
+    source: 'Bakara 255, Tirmizi',
+    keywords: ['şefaat', 'kıyamet', 'peygamber', 'mahmud', 'günah', 'af']
+  },
+  {
+    id: '105',
+    category: 'Kuran',
+    question: 'Kuran\'da kıssa nedir? Önemli kıssalar nelerdir?',
+    answer: 'Kıssa, Kuran\'da anlatılan öğretici tarihi olaylardır. "Kıssalarda akıl sahipleri için ibretler vardır" (Yusuf 111). Önemli kıssalar: 1) Hz. Yusuf kıssası — sabır, iffet, af (Yusuf Suresi, "kıssaların en güzeli"). 2) Hz. Musa-Firavun — zulme karşı direniş, İsrailoğullarının kurtuluşu. 3) Hz. İbrahim — tevhid mücadelesi, ateşe atılma, Kâbe\'nin inşası. 4) Ashâb-ı Kehf — iman uğruna mağaraya sığınma, 309 yıl uyuma (Kehf Suresi). 5) Hz. Nuh — tufan, sabır, davet. 6) Hz. Süleyman — saltanat, cinler, Belkıs. 7) Ashâb-ı Uhdud — ateş çukurlarına atılan müminler (Büruc Suresi). Kıssaların amacı: İbret almak, teselli, iman gücü.',
+    source: 'Kuran-ı Kerim',
+    keywords: ['kıssa', 'hikaye', 'yusuf', 'musa', 'ibrahim', 'kehf', 'ibret']
+  },
+  {
+    id: '106',
+    category: 'Kavramlar',
+    question: 'Kabir hayatı (Berzah) hakkında bilgi',
+    answer: 'Berzah, ölümden kıyamete kadar süren ara dönemdir. "Onların gerisinde, tekrar dirilecekleri güne kadar bir berzah vardır" (Müminun 100). Kabir sorgusu: Münker ve Nekir adlı iki melek gelip sorar: "Rabbin kim? Dinin ne? Peygamberin kim?" Mümin rahatça cevaplar, kabri genişler, cennet bahçesi olur. Kafir cevap veremez, kabri daralır, azap başlar. Hz. Peygamber: "Kabir ya cennet bahçelerinden bir bahçe ya da cehennem çukurlarından bir çukurdur" (Tirmizi). Kabir azabı Ehl-i Sünnet\'e göre haktır. Ölüye fayda veren ameller: Dua, sadaka-i cariye, faydalı ilim, hayırlı evlat (Müslim).',
+    source: 'Müminun 100, Tirmizi, Müslim',
+    keywords: ['kabir', 'berzah', 'münker', 'nekir', 'sorgu', 'ölüm', 'azap']
+  },
+  {
+    id: '107',
+    category: 'Dua',
+    question: 'İstihare namazı nedir ve nasıl kılınır?',
+    answer: 'İstihare, önemli konularda karar vermeden önce Allah\'tan hayırlısını isteme ibadetidir. Nasıl kılınır: 1) İki rekat nafile namaz kılınır (birinci rekatta Kafirun, ikincide İhlas okunması tavsiye edilir). 2) Namazdan sonra İstihare duası okunur: "Allahümme innî estehîruke bi ilmike ve estakdiruke bi kudretike..." (Allah\'ım! İlminle senden hayırlısını isterim, kudretinle senden güç isterim...). 3) Normal hayatına devam edilir — işler kolaylaşırsa hayırlı, zorlaşırsa hayırsız olarak kabul edilir. İstihare rüyayla sınırlı değildir. 7 gece arka arkaya yapılabilir. Hz. Peygamber: "Biriniz bir işe azmettiğinde iki rekat namaz kılsın..." (Buhari).',
+    source: 'Buhari',
+    keywords: ['istihare', 'namaz', 'karar', 'hayırlı', 'dua', 'danışma']
+  },
+  {
+    id: '108',
+    category: 'Kavramlar',
+    question: 'Müslümana fayda veren ibadetler: Nafile ibadetler',
+    answer: 'Nafile (sünnet/mendup) ibadetler, farzların dışında yapılan gönüllü ibadetlerdir. Namaz: Teheccüd (gece namazı — nafilelerin en faziletlisi), Duhâ (kuşluk namazı, 2-8 rekat), Evvâbin (akşamdan sonra 6 rekat), Tahiyyetü\'l-mescid (camiye girince 2 rekat), sünnet-i revâtib (vakit namazlarının sünnetleri). Oruç: Pazartesi-Perşembe, Eyyâm-ı bîd (her ayın 13-14-15\'i), Şevval orucu (6 gün), Arefe günü, Aşure (9-10 Muharrem). Sadaka: "Her tesbih sadakadır, her tekbir sadakadır, iyiliği emretmek sadakadır, kötülükten nehyetmek sadakadır" (Müslim). Zikir: Sabah-akşam tesbihatı, salavat. Bu ibadetler farzdaki eksiklikleri tamamlar ve kulun derecesini yükseltir.',
+    source: 'Buhari, Müslim, Tirmizi',
+    keywords: ['nafile', 'sünnet', 'teheccüd', 'duha', 'oruç', 'sadaka', 'zikir']
+  },
+  {
+    id: '109',
+    category: 'Kuran',
+    question: 'Yasin Suresi\'nin fazileti ve içeriği',
+    answer: 'Yasin Suresi, Kuran\'ın 36. suresi olup 83 ayettir. Hz. Peygamber: "Her şeyin bir kalbi vardır. Kuran\'ın kalbi Yasin\'dir" (Tirmizi). "Ölülerinize Yasin okuyun" (Ebu Davud). Surenin içeriği: 1) Peygamberlik ve risalet (1-12). 2) Antakya halkı kıssası ve üç elçi (13-32). 3) Allah\'ın varlık delilleri: Ölü toprağı diriltme, gece-gündüz, güneş-ay (33-44). 4) Kıyamet sahneleri ve hesap günü (45-68). 5) Kuran\'ın ilahi kaynaklı olduğu ve Allah\'ın kudreti (69-83). "Kün fe yekün" (Ol der, oluverir) ayeti (82) bu surededir. Yasin suresi özellikle Cuma geceleri, hasta ziyaretinde ve ölüm anında okunur.',
+    source: 'Tirmizi, Ebu Davud',
+    keywords: ['yasin', 'sure', 'kalp', 'kuran', 'ölü', 'fazilet', 'cuma']
+  },
+  {
+    id: '110',
+    category: 'Kavramlar',
+    question: 'İslam\'da müzik, şarkı ve eğlence hükmü',
+    answer: 'Müzik konusu İslam alimleri arasında ihtilaflıdır. Haram diyen görüş (çoğunluk): Çalgı aletleriyle müzik haram veya mekruhtur. Delil: "İnsanlardan öylesi var ki, bilgisizce Allah yolundan saptırmak için boş söz (lehve\'l-hadis) satın alır" (Lokman 6). İbn Mesud bu ayeti müzikle tefsir etmiştir. "Ümmetimden bir topluluk... çalgı aletlerini helal sayacaklardır" (Buhari). Caiz gören görüş: Def çalmak düğünlerde sünnettir. Güzel ses ve şiir mubahtır. İmam Gazali: İçeriği masiyet olmayan, şehveti kamçılamayan, müziği dinlemek mubahtır. Orta yol: Harama teşvik etmeyen, İslami değerlerle çelişmeyen sesli sanat caizdir. İlahi ve neşideler tüm alimlerce caiz görülmüştür.',
+    source: 'Lokman 6, Buhari, İhyâ',
+    keywords: ['müzik', 'şarkı', 'çalgı', 'def', 'ilahi', 'haram', 'mubah', 'eğlence']
   }
 ];
 
